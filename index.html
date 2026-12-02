@@ -320,8 +320,17 @@
 
   /* taste: answer, notes, radar + the same values as bars */
   .taste-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
-  .taste-sum { font-size: 22px; font-weight: 700; color: var(--accent); line-height: 1.2; }
-  .taste-sum.idle { color: var(--muted); font-size: 18px; font-weight: 500; }
+  .taste-title { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; }
+  /* Taste: the cup card drops its eyebrow and shows the cup's taste in words under the name */
+  .verdict .tdesc { display: none; font-size: 14px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+  body.on-taste .verdict .tdesc { display: block; }
+  .verdict .notes-row { display: none; }
+  body.on-taste .verdict .notes-row { display: flex; justify-content: center; margin-top: 6px; }
+  body.on-taste .verdict { height: 112px; }
+  .verdict .tnote { flex: none; white-space: nowrap; height: 24px; font-size: 12px; padding: 0 9px 0 7px; }
+  .verdict .tnote:nth-child(n+4) { display: none; }
+  body.on-taste .verdict .lbl { display: none; }
+  body.on-taste .empty-btn { display: none; }
   .notes-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
   .tnote { display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 11px 0 8px; border-radius: 999px; background: var(--panel-2); font-size: 13px; }
   .tnote .sw { width: 12px; height: 12px; border-radius: 50%; border: 1px solid rgba(0,0,0,.25); }
@@ -342,17 +351,8 @@
   .rtip { position: absolute; pointer-events: none; padding: 5px 9px; border-radius: 8px; font-size: 12.5px; background: var(--bar); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--line); box-shadow: 0 6px 18px rgba(0,0,0,.15); white-space: nowrap; transform: translate(-50%, -130%); }
   .rtip[hidden] { display: none; }
   .chart-col { height: 100%; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .chart-tabs { flex: none; }
   .chart-area { flex: 1; min-height: 0; width: 100%; display: flex; }
-  .chart-area > [data-pane] { flex: 1; min-height: 0; display: none; }
-  .chart-area > [data-pane].on { display: flex; }
-  .chart-area > .radar-wrap.on { display: grid; }
-  .axes { flex-direction: column; justify-content: center; gap: 18px; max-width: 520px; margin: 0 auto; padding: 0 8px; }
-  .axes .axrow { grid-template-columns: 96px minmax(0, 1fr) 34px; font-size: 14px; }
-  .axes .bar { height: 12px; border-radius: 6px; cursor: pointer; touch-action: none; }
-  .axes .bar i { border-radius: 6px; }
-  .axes .bar u { top: -6px; bottom: -6px; width: 4px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 0 3px var(--panel); cursor: ew-resize; outline: none; }
-  .axes .bar u:focus-visible { box-shadow: 0 0 0 3px var(--accent-soft); width: 6px; }
+  .chart-area > .radar-wrap { flex: 1; min-height: 0; }
   .legend { flex: none; }
   .tside { height: 100%; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
   .mhead { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
@@ -368,32 +368,23 @@
   .radar .handle:focus-visible { stroke-width: 4; }
   .radar .hgrab { fill: transparent; cursor: grab; touch-action: none; }
   .radar.dragging, .radar.dragging .hgrab { cursor: grabbing; }
-  .axrow { display: grid; grid-template-columns: 92px minmax(0, 1fr) 30px; align-items: center; gap: 10px; font-size: 13.5px; }
-  .axrow .bar { position: relative; height: 8px; border-radius: 4px; background: var(--panel-2); }
-  .axrow .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; background: var(--accent); transition: width .3s; }
-  .axrow .bar u { position: absolute; top: -3px; bottom: -3px; width: 2px; border-radius: 1px; background: var(--muted); text-decoration: none; }
-  .axrow .v { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
   .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend .k1 { width: 16px; height: 10px; border-radius: 3px; background: var(--accent); opacity: .7; }
   .legend .k2 { width: 16px; height: 0; border-top: 2px dashed var(--muted); }
   @media (max-width: 899px) {
-    .taste-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; }
-    .tside { height: auto; gap: 6px; }
+    /* the radar takes only the height its width needs; the suggestions get the rest */
+    .taste-body { display: flex; flex-direction: column; gap: 8px; }
+    .chart-col { flex: 0 1 min(calc((100vw - 44px) * .72 + 24px), 470px); height: auto; min-height: 120px; }
+    .tside { flex: 1 1 0; height: auto; min-height: 104px; gap: 6px; }
     .chart-col { gap: 6px; }
-    .mtiles { flex: none; height: 52px; min-height: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mtiles { flex: 1; min-height: 52px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mhead { margin-top: 0; }
     /* phones on Taste: the cup pane shows the cup and its name only, so the radar gets the room */
     body.on-taste .cupside .cup-views, body.on-taste .cupside .cup-tabs { display: none; }
-    .axes { gap: 5px; }
-    .chart-tabs button { padding: 4px 10px; font-size: 12.5px; }
-    .axes { gap: 6px; }
-    .axes .axrow { font-size: 12.5px; }
     .legend { justify-content: center; }
     .radar .alab { font-size: 16px; }
-    .axrow { grid-template-columns: 84px minmax(0, 1fr) 28px; font-size: 12.5px; }
-    .taste-sum { font-size: 19px; }
-    .notes-row .tnote:nth-child(n+4) { display: none; }
+    .taste-title { font-size: 19px; }
   }
   /* one-line shared network footer */
   /* reserve the footer's final height so nothing jumps when its script arrives */
@@ -603,31 +594,130 @@
   }
   .cup-tabs .sm { display: none; }
 
-  /* ---------- narrow screens: two columns in the cup pane ----------
-     left: name, the current tab's content, the tabs; right: the cup, spanning the card's height */
+  /* ---------- Knowledge: topic pills, fact cards with numbered citations, a reference list; paged, never scrolled ---------- */
+  .know-view { flex: 1; min-height: 0; display: flex; padding: 4px 18px 0; }
+  .know-view[hidden] { display: none; }
+  body.on-know .main, body.on-settings .know-view { display: none; }
+  .know-card { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 14px; padding: 18px 22px 14px; }
+  .know-head { display: flex; align-items: center; gap: 8px 18px; flex-wrap: wrap; }
+  .know-head h2 { margin: 0; font-size: 22px; }
+  .kfacts { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); grid-auto-rows: 172px; gap: 12px; align-content: start; overflow: hidden; }
+  .kfacts[hidden], .krefs[hidden] { display: none; }
+  .kfact { min-height: 0; overflow: hidden; background: var(--panel-2); border-radius: 14px; padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .kfact.off, .kref.off { display: none; }
+  .kfact .kh { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+  .kfact h3 { margin: 0; font-size: 14.5px; line-height: 1.25; }
+  .kfact .kv { flex: none; font-size: 14.5px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .kfact p { margin: 0; font-size: 13px; line-height: 1.42; color: var(--muted); }
+  .kfact .cites { margin-top: auto; display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .kfact .fixed { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: rgba(63,143,58,.14); color: var(--ok); }
+  .cite { display: inline-grid; place-items: center; min-width: 24px; height: 22px; padding: 0 6px; border-radius: 999px; font-size: 11.5px; font-weight: 600; font-variant-numeric: tabular-nums; background: var(--panel); color: var(--accent); text-decoration: none; transition: background-color .15s; }
+  .cite:hover { background: var(--accent-soft); }
+  .cite:focus-visible, .kref:focus-visible { outline: 2px solid var(--accent); }
+  .krefs { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 68px; gap: 8px 14px; align-content: start; overflow: hidden; }
+  .kref { min-height: 0; overflow: hidden; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 8px; align-items: start; padding: 9px 12px; border-radius: 12px; background: var(--panel-2); color: var(--text); text-decoration: none; font-size: 12.5px; line-height: 1.4; transition: background-color .15s; }
+  .kref:hover { background: var(--card-hover); }
+  .kref b { color: var(--accent); font-variant-numeric: tabular-nums; }
+  .kref span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+  .kref i { font-style: italic; }
+  @media (max-width: 899px) { .phases [data-phase="know"] { display: none; } }
+
+  /* mobile-only parts are inert on wide screens */
+  .stagebox, .sheet { display: contents; }
+  .callouts, .cupchips, .sheet-close { display: none; }
+
+  /* ---------- narrow screens: the cup is the hero ----------
+     stage (name · cup with labelled layers · three detail chips) above the phase tray;
+     Recipe / Brew / Nutrition open as a sheet over the tray */
   @media (max-width: 899px) {
-    .cupside.card { display: grid; grid-template-columns: minmax(0, 1fr) var(--cupcol, 150px);
-      grid-template-areas: "verdict scene" "views scene" "tabs scene"; grid-template-rows: auto minmax(0, 1fr) auto;
-      column-gap: 10px; row-gap: 6px; padding: 40px 12px 12px; align-items: start; }
-    .cupside .verdict { grid-area: verdict; }
-    .cupside .cup-views { grid-area: views; height: min(230px, 30vh); max-height: none; align-items: stretch; }   /* fixed: switching tabs never moves the page */
-    .cupside .cv { align-items: stretch; }
-    .cupside .cup-tabs { grid-area: tabs; justify-self: stretch; margin: 2px 0 0; }
-    .cupside .cup-tabs button { flex: 1; text-align: center; padding: 6px 4px; font-size: 12.5px; }
-    .cupside .cup-tabs .lg { display: none; } .cupside .cup-tabs .sm { display: inline; }
-    .cupside .scene { grid-area: scene; align-self: center; justify-self: center; transform: none !important; margin: 0 0 18px !important; zoom: var(--cz, .55); }
-    .cupside .cupname { display: block; font-size: 15px; }
-    .cupside .vols, .cupside .brew, .cupside .nutri { max-width: none; }
-    .cupside .vrow { grid-template-columns: 14px minmax(0, 1fr) auto; gap: 7px; padding: 1px 6px; }
-    .cupside .vrow .sw { width: 14px; height: 14px; }
-    .cupside .vrow:not(.total) .tmp { display: none; }      /* temperatures live in the Brew guide here */
-    .cupside .vrow.total { display: flex; flex-wrap: wrap; gap: 0 8px; padding: 3px 8px; }
-    .cupside .vrow.total > span:first-child { display: none; }
-    .cupside .vrow.total .nm { flex-basis: 100%; }
-    .cupside .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .cupside .fact { padding: 4px 2px; } .cupside .fact b { font-size: 13.5px; }
-    .cupside .nutri { gap: 6px; }
-    body.on-taste .cupside.card { grid-template-areas: "verdict scene"; grid-template-rows: auto; }
+    .main { grid-template-rows: minmax(0, 46fr) minmax(0, 54fr); }
+    .cupside.card { display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 2px; padding: 8px 12px 10px;
+      background: radial-gradient(58% 52% at 50% 62%, var(--accent-soft), transparent 72%), var(--panel); }
+    .cupside .verdict { flex: none; height: 54px; min-height: 0; text-align: center; padding: 0 38px; }
+    .cupside .verdict .nm:not(.blend) { justify-content: center; font-size: 22px; }
+    .cupside .verdict .nm.blend { font-size: 17px; } .cupside .verdict .nm.blend.long { font-size: 14.5px; } .cupside .verdict .nm.blend.xlong { font-size: 13px; }
+    .note { top: 62px; }
+    .stagebox { display: flex; flex: 1; min-height: 0; position: relative; align-items: center; justify-content: center; }
+    .cupside .scene { flex: none; align-self: center; transform: none !important; margin: 0 !important; zoom: var(--cz, .6); }
+    .cupside .cupname { display: none; }
+
+    /* layer names, left of the cup, each tied to its layer */
+    .callouts { display: block; position: absolute; inset: 0; pointer-events: none; }
+    .callouts svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .callouts line { stroke: var(--muted); stroke-opacity: .55; stroke-width: 1; }
+    .callouts circle { fill: var(--muted); fill-opacity: .8; }
+    .co { position: absolute; transform: translateY(-50%); text-align: right; font-size: 12.5px; font-weight: 600; line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; animation: co-in .3s ease both; }
+    @keyframes co-in { from { opacity: 0; } to { opacity: 1; } }
+
+    /* the cup's numbers, right of the cup: each opens its detail sheet */
+    .cupchips { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 80px; display: flex; flex-direction: column; gap: 6px; }
+    .cupchips:empty { display: none; }
+    .cupchips button { all: unset; cursor: pointer; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 42px; border-radius: 12px; background: var(--panel-2); transition: background-color .15s; }
+    .cupchips button:focus-visible { outline: 2px solid var(--accent); }
+    .cupchips b { font-size: 13px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .cupchips span { font-size: 11px; line-height: 1; color: var(--muted); }
+    .cupchips button[aria-pressed="true"] { background: var(--accent-soft); }
+    .cupchips button[aria-pressed="true"] span { color: var(--accent); font-weight: 600; }
+
+    /* detail sheet: covers the tray, the cup stays in view */
+    .sheet { display: none; position: absolute; z-index: 6; left: var(--sx, 0); top: var(--sy, 100%); width: var(--sw, 100%); height: var(--sh, 300px);
+      flex-direction: column; gap: 10px; padding: 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); box-shadow: 0 -8px 30px rgba(0,0,0,.18); }
+    body.sheet-open .sheet { display: flex; animation: sheet-in .22s ease both; }
+    @keyframes sheet-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    .sheet .cup-tabs { order: 0; flex: none; align-self: flex-start; margin: 0; }
+    .sheet .cup-tabs button { padding: 7px 12px; font-size: 13px; }
+    .sheet .cup-views { order: 1; flex: 1 1 0; height: auto; max-height: none; align-items: stretch; justify-content: center; }
+    .sheet .cv { gap: 12px; } .sheet .vols { gap: 4px; }
+    .sheet .fact { padding: 10px 2px; } .sheet .fact b { font-size: 15.5px; } .sheet .warn { min-height: 32px; font-size: 13.5px; }
+    .sheet .cv { align-items: stretch; }
+    .sheet .vols, .sheet .brew, .sheet .nutri { max-width: none; }
+    .sheet .vrow { min-height: 38px; font-size: 14.5px; }
+    .sheet .brew li { min-height: 38px; font-size: 14.5px; }
+    @media (max-height: 760px) { .sheet .vrow, .sheet .brew li { min-height: 30px; font-size: 13.5px; } .sheet .fact { padding: 6px 2px; } .sheet .cv { gap: 8px; } }
+    .sheet-close { display: grid; position: absolute; top: 10px; right: 10px; }
+
+    /* Learn: families on one line (swipe sideways), drinks as picture tiles (swipe to turn pages) */
+    #families { flex: none; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -12px; padding-right: 28px;
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 34px), transparent); }
+    #families::-webkit-scrollbar { display: none; }
+    #families .pill { flex: none; height: 30px; padding: 0 12px; font-size: 13px; }
+    #drinks { grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); grid-auto-rows: 84px; touch-action: pan-y; }
+    #drinks .tile { flex-direction: column; justify-content: center; gap: 7px; padding: 6px 5px; text-align: center; }
+    #drinks .tile .nm { font-size: 12.5px; line-height: 1.15; }
+    #drinks .glass { width: 32px; height: 42px; }
+    .ings { grid-auto-rows: 54px; align-content: center; touch-action: pan-y; }
+    .ing .sw { width: 30px; height: 30px; }
+    .qty button { width: 36px; height: 36px; }
+  }
+  /* tall narrow screens on Taste: the stage shrinks to a strip so the radar gets the room */
+  @media (max-width: 899px) and (min-height: 481px) {
+    body.on-taste .main { grid-template-rows: 118px minmax(0, 1fr); }
+    body.on-taste .cupside.card { flex-direction: row; align-items: center; gap: 10px; padding: 8px 14px 8px 18px; }
+    body.on-taste .cupside .verdict { flex: 1; height: auto; padding: 0; text-align: left; }
+    body.on-taste .cupside .verdict .nm:not(.blend) { justify-content: flex-start; }
+    body.on-taste .verdict .notes-row { justify-content: flex-start; flex-wrap: wrap; height: 24px; overflow: hidden; gap: 5px; }   /* a chip that does not fit drops whole */
+    body.on-taste .stagebox { flex: none; width: 110px; height: 100%; }
+    body.on-taste .callouts, body.on-taste .cupchips { display: none; }
+  }
+  @media (max-width: 899px) and (max-height: 700px) {
+    .cupside .verdict { height: 50px; }
+    .cupside .verdict .nm:not(.blend) { font-size: 20px; }
+    .cupside .verdict .lbl { font-size: 10px; }
+    .cupchips button { height: 38px; }
+  }
+  /* short narrow screens (phones on their side): stage and tray side by side */
+  @media (max-width: 899px) and (max-height: 480px) {
+    .main { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); grid-template-rows: minmax(0, 1fr); }
+    .cupside .verdict { height: 44px; }
+    .cupside .verdict .lbl { display: none; }
+    .cupside .verdict .nm:not(.blend) { font-size: 19px; }
+    body.on-taste .cupside .verdict { height: 56px; } body.on-taste .verdict .tdesc { font-size: 12.5px; }
+    body.on-taste .verdict .notes-row { display: none; }
+    .cupchips { width: 72px; gap: 4px; } .cupchips button { height: 36px; }
+    .taste-body { flex-direction: row; }
+    .chart-col { flex: 1.2 1 0; min-height: 0; } .tside { flex: 1 1 0; min-height: 0; }
+    .notes-row, .legend { display: none; }
+    .mtiles { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 40px; }
   }
 </style>
 </head>
@@ -639,6 +729,7 @@
       <button role="tab" data-phase="pick" aria-selected="true">Learn</button>
       <button role="tab" data-phase="build" aria-selected="false">Make</button>
       <button role="tab" data-phase="taste" aria-selected="false">Taste</button>
+      <button role="tab" data-phase="know" aria-selected="false">Knowledge</button>
     </nav>
     <div class="search" id="search">
       <svg class="s-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -658,6 +749,7 @@
     <button class="iconbtn empty-btn" id="clearBtn" type="button" aria-label="Empty the cup" title="Empty the cup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
     <div class="verdict idle" id="verdict" aria-live="polite"></div>
     <div class="note" id="note" hidden></div>
+    <div class="stagebox" id="stagebox">
     <div class="scene">
       <div class="cup-wrap" id="cupwrap">
         <div class="steam" id="steam"><span></span><span></span><span></span></div>
@@ -670,6 +762,10 @@
       <div class="saucer"></div>
       <div class="cupname" id="cupname"></div>
     </div>
+      <div class="callouts" id="callouts" aria-hidden="true"></div>
+      <div class="cupchips" id="cupchips" aria-label="Cup details"></div>
+    </div>
+    <div class="sheet" id="sheet">
     <div class="cup-views">
       <div class="cv on" data-cv="ings"><div class="vols" id="recipe"></div><div class="near" id="near"></div></div>
       <div class="cv" data-cv="brew"><div class="brew" id="brew"></div></div>
@@ -680,33 +776,30 @@
       <button role="tab" data-cv="brew" aria-selected="false"><span class="lg">Brew guide</span><span class="sm">Brew</span></button>
       <button role="tab" data-cv="nutri" aria-selected="false">Nutrition</button>
     </div>
+    <button class="iconbtn sheet-close" id="sheetClose" type="button" aria-label="Close details" title="Close details"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
   </section>
 
   <!-- the current phase -->
   <section class="card">
     <div class="phase on" data-phase="pick">
       <div class="pills" id="families"></div>
-      <div class="tiles" id="drinks" data-stretch="74"></div>
+      <div class="tiles" id="drinks" data-stretch="74" data-stretch-sm="112"></div>
       <div class="pager" id="pager"></div>
     </div>
     <div class="phase" data-phase="taste">
       <div class="taste-head">
-        <div><div class="taste-sum" id="tasteSum"></div><div class="notes-row" id="tasteNotes"></div></div>
+        <h2 class="taste-title">Taste profile</h2>
         <button class="info" id="tasteInfo" aria-expanded="false" aria-label="How the taste profile is worked out">i</button>
       </div>
       <div class="taste-src" id="tasteSrc" hidden>
         <b>How it's worked out</b>
-        Six sensory axes from the <a href="https://worldcoffeeresearch.org/resources/sensory-lexicon" target="_blank" rel="noopener">WCR Sensory Lexicon</a> and SCA cupping. Each ingredient is scored 0–5 per 30 ml (estimates), averaged by parts, so water and ice dilute. Milk lowers bitterness, acidity and roast (<a href="https://dro.deakin.edu.au/articles/journal_contribution/Modification_of_the_bitterness_of_caffeine/21056986" target="_blank" rel="noopener">Keast 2008</a>, <a href="https://www.jstage.jst.go.jp/article/fstr/15/3/15_3_233/_article" target="_blank" rel="noopener">Akiyama 2009</a>, <a href="https://www.cris.fau.de/publications/343779430/" target="_blank" rel="noopener">Cleve 2025</a>); sugar lowers bitterness (<a href="https://academic.oup.com/chemse/article/15/5/505/317506" target="_blank" rel="noopener">Calviño 1990</a>). Cold brew reads less bitter and acidic than hot (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9407127/" target="_blank" rel="noopener">Batali 2022</a>).
+        Sweetness, acidity, bitterness, roast and body follow the <a href="https://worldcoffeeresearch.org/resources/sensory-lexicon" target="_blank" rel="noopener">WCR Sensory Lexicon</a> and SCA descriptive cupping; creaminess is our own mouthfeel axis for milk drinks. Each ingredient is scored 0–5 per 30 ml (estimates), averaged by parts, so water and ice dilute. Milk lowers bitterness (<a href="https://doi.org/10.1016/j.foodqual.2008.02.002" target="_blank" rel="noopener">Keast 2008</a>) and roasted coffee flavour (<a href="https://doi.org/10.3136/fstr.15.233" target="_blank" rel="noopener">Akiyama 2009</a>, <a href="https://doi.org/10.1021/acs.jafc.4c12852" target="_blank" rel="noopener">Cleve 2025</a>); its effect on acidity is our estimate. Sugar lowers bitterness (<a href="https://doi.org/10.1093/chemse/15.5.505" target="_blank" rel="noopener">Calviño 1990</a>). At equal strength cold brew tastes less bitter and sour than hot (<a href="https://doi.org/10.3390/foods11162440" target="_blank" rel="noopener">Batali 2022</a>). The Knowledge tab lists every source.
       </div>
       <div class="taste-body">
         <div class="chart-col">
-          <div class="seg chart-tabs" role="tablist" aria-label="Chart type">
-            <button role="tab" data-chart="radar">Flavour radar</button>
-            <button role="tab" data-chart="bars">Flavour bars</button>
-          </div>
           <div class="chart-area">
-            <div class="radar-wrap" data-pane="radar"><svg class="radar" id="radar" viewBox="0 0 460 330" role="img" aria-label="Flavour radar"></svg><div class="rtip" id="rtip" hidden></div></div>
-            <div class="axes" id="axes" data-pane="bars"></div>
+            <div class="radar-wrap"><svg class="radar" id="radar" viewBox="0 0 460 330" role="img" aria-label="Flavour radar"></svg><div class="rtip" id="rtip" hidden></div></div>
           </div>
           <div class="legend" id="tLegend"><span><i class="k1"></i>Your cup</span><span><i class="k2"></i>Your profile · drag to explore</span></div>
         </div>
@@ -719,7 +812,7 @@
     </div>
     <div class="phase" data-phase="build">
       <div class="pills steps" id="steps"></div>
-      <div class="ings" id="ings" data-stretch="64"></div>
+      <div class="ings" id="ings" data-stretch="64" data-stretch-sm="84"></div>
       <div class="pager" id="ingPager"></div>
       <div class="stepnav">
         <button class="pill" id="prevStep" type="button"></button>
@@ -728,6 +821,19 @@
     </div>
   </section>
 </main>
+
+<!-- Knowledge: what the app's numbers rest on, with references (wide screens only) -->
+<section class="know-view" id="know" aria-label="Knowledge" hidden>
+  <div class="card know-card">
+    <div class="know-head">
+      <h2>Knowledge</h2>
+      <div class="pills" id="kTopics" role="tablist" aria-label="Topic"></div>
+    </div>
+    <div class="kfacts" id="kFacts" data-stretch="240"></div>
+    <div class="krefs" id="kRefs" data-stretch="84" hidden></div>
+    <div class="pager" id="kPager"></div>
+  </div>
+</section>
 
 <section class="settings-view" id="settings" aria-label="Settings" hidden>
   <div class="card set-card">
@@ -755,27 +861,27 @@
    INGREDIENTS — color, density (lower = sinks), stage, optional texture klass
    ============================================================ */
 const INGREDIENTS = {
-  espresso:           { name: "Espresso shot",     stage: "base",      color: "#2f1a0d", density: 3 },
-  ristretto:          { name: "Ristretto",         stage: "base",      color: "#1f0e07", density: 3 },
-  cold_brew:          { name: "Cold brew",         stage: "base",      color: "#2d1812", density: 3 },
+  espresso:           { name: "Espresso shot",     stage: "base",      color: "#2f1a0d", density: 4 },
+  ristretto:          { name: "Ristretto",         stage: "base",      color: "#1f0e07", density: 4 },
+  cold_brew:          { name: "Cold brew",         stage: "base",      color: "#2d1812", density: 4 },
 
-  hot_water:          { name: "Hot water",         stage: "water",     color: "#8a5a38", density: 4 },
-  cold_water:         { name: "Cold water",        stage: "water",     color: "#aac2d0", density: 4 },
+  hot_water:          { name: "Hot water",         stage: "water",     color: "#8a5a38", density: 5 },
+  cold_water:         { name: "Cold water",        stage: "water",     color: "#aac2d0", density: 5 },
   ice:                { name: "Ice",               stage: "water",     color: "#d6e7f2", density: 8, klass: "ice" },
 
-  steamed_milk:       { name: "Steamed milk",      stage: "milk",      color: "#f3e6cf", density: 6 },
-  cold_milk:          { name: "Cold milk",         stage: "milk",      color: "#fbf6ec", density: 6 },
-  oat_milk:           { name: "Oat milk",          stage: "milk",      color: "#ecdeba", density: 6 },
-  almond_milk:        { name: "Almond milk",       stage: "milk",      color: "#e8d8b8", density: 6 },
-  soy_milk:           { name: "Soy milk",          stage: "milk",      color: "#f4e8c8", density: 6 },
-  pistachio_oat_milk: { name: "Pistachio oat",     stage: "milk",      color: "#cfd9a6", density: 6 },
+  steamed_milk:       { name: "Steamed milk",      stage: "milk",      color: "#f3e6cf", density: 3 },
+  cold_milk:          { name: "Cold milk",         stage: "milk",      color: "#fbf6ec", density: 3 },
+  oat_milk:           { name: "Oat milk",          stage: "milk",      color: "#ecdeba", density: 3 },
+  almond_milk:        { name: "Almond milk",       stage: "milk",      color: "#e8d8b8", density: 3 },
+  soy_milk:           { name: "Soy milk",          stage: "milk",      color: "#f4e8c8", density: 3 },
+  pistachio_oat_milk: { name: "Pistachio oat",     stage: "milk",      color: "#cfd9a6", density: 3 },
 
-  sugar:              { name: "Sugar",             stage: "sweetener", color: "#ece2c8", density: 2, klass: "sugar" },
-  chocolate:          { name: "Chocolate syrup",   stage: "sweetener", color: "#1e0e08", density: 1 },
-  vanilla_syrup:      { name: "Vanilla syrup",     stage: "sweetener", color: "#d9b573", density: 1 },
-  caramel_syrup:      { name: "Caramel syrup",     stage: "sweetener", color: "#8a4f1e", density: 1 },
+  sugar:              { name: "Sugar",             stage: "sweetener", color: "#ece2c8", density: 1, klass: "sugar" },
+  chocolate:          { name: "Chocolate syrup",   stage: "sweetener", color: "#1e0e08", density: 2 },
+  vanilla_syrup:      { name: "Vanilla syrup",     stage: "sweetener", color: "#d9b573", density: 2 },
+  caramel_syrup:      { name: "Caramel syrup",     stage: "sweetener", color: "#8a4f1e", density: 2 },
 
-  whisky:             { name: "Irish whiskey",     stage: "spirit",    color: "#b8651b", density: 5 },
+  whisky:             { name: "Irish whiskey",     stage: "spirit",    color: "#b8651b", density: 6 },
 
   milk_foam:          { name: "Milk foam",         stage: "foam",      color: "#fffaf0", density: 9, klass: "foam" },
   whipped_cream:      { name: "Whipped cream",     stage: "foam",      color: "#fffefb", density: 10, klass: "whipped" },
@@ -801,37 +907,177 @@ const STAGES = [
    FAMOUS COFFEES — recipe is { ingredientId: parts }, 1 part ≈ 30 ml
    ============================================================ */
 const COFFEES = [
-  { id: "espresso",     name: "Espresso",        family: "Pure espresso",   recipe: { espresso: 1 },                                                      notes: "A single 30 ml shot pulled in 25–30 s. The foundation of every Italian café drink." },
+  { id: "espresso",     name: "Espresso",        family: "Pure espresso",   recipe: { espresso: 1 },                                                      notes: "A single shot of about 25–30 ml, pulled in roughly 25–30 seconds. The base of most Italian café drinks." },
   { id: "doppio",       name: "Doppio",          family: "Pure espresso",   recipe: { espresso: 2 },                                                      notes: "Two espresso shots in one cup. \"Double\" in Italian." },
-  { id: "ristretto",    name: "Ristretto",       family: "Pure espresso",   recipe: { ristretto: 1 },                                                     notes: "A \"restricted\" pull — same ground coffee, less water. More syrupy and less bitter than a normal shot." },
+  { id: "ristretto",    name: "Ristretto",       family: "Pure espresso",   recipe: { ristretto: 1 },                                                     notes: "A “restricted” pull: the same ground coffee with less water. Shorter, more concentrated and more syrupy than a normal shot." },
 
-  { id: "americano",    name: "Americano",       family: "With water",      recipe: { espresso: 1, hot_water: 3 },                                        notes: "Espresso lengthened with hot water. Folklore says US soldiers in WWII asked Italian baristas to dilute their espresso." },
-  { id: "long_black",   name: "Long Black",      family: "With water",      recipe: { espresso: 2, hot_water: 2 },                                        notes: "Antipodean reverse of an Americano — hot water first, then the shots poured on top. Keeps the crema intact." },
+  { id: "americano",    name: "Americano",       family: "With water",      recipe: { espresso: 1, hot_water: 3 },                                        notes: "Espresso diluted with hot water; the name means “American coffee”. The story of WWII soldiers watering down Italian espresso is popular but unproven." },
+  { id: "long_black",   name: "Long Black",      family: "With water",      recipe: { espresso: 2, hot_water: 2 },                                        notes: "The Australian and New Zealand take on an Americano. Hot water usually goes in first and the shots on top, which helps keep the crema." },
 
   { id: "macchiato",    name: "Macchiato",       family: "Milk-forward",    recipe: { espresso: 1, milk_foam: 1 },                                        notes: "Espresso \"marked\" (macchiato) with just a dollop of milk foam." },
   { id: "cortado",      name: "Cortado",         family: "Milk-forward",    recipe: { espresso: 1, steamed_milk: 1 },                                     notes: "Equal parts espresso and steamed milk. Spanish for \"cut\"." },
-  { id: "flat_white",   name: "Flat White",      family: "Milk-forward",    recipe: { espresso: 2, steamed_milk: 4 },                                     notes: "Antipodean specialty: double espresso under velvety microfoam, no thick foam cap." },
-  { id: "cappuccino",   name: "Cappuccino",      family: "Milk-forward",    recipe: { espresso: 1, steamed_milk: 2, milk_foam: 2 },                       notes: "Equal thirds of espresso, steamed milk, and milk foam. Named after the brown hood of Capuchin monks." },
+  { id: "flat_white",   name: "Flat White",      family: "Milk-forward",    recipe: { espresso: 2, steamed_milk: 4 },                                     notes: "Double espresso under a thin layer of velvety microfoam, with no thick foam cap. Australia and New Zealand both claim it; the best-documented early menu is Sydney, 1985." },
+  { id: "cappuccino",   name: "Cappuccino",      family: "Milk-forward",    recipe: { espresso: 1, steamed_milk: 2, milk_foam: 2 },                       notes: "Espresso under steamed milk and a deep layer of foam, about 150 ml in all. Named after the brown habit of Capuchin friars; “equal thirds” is only a rule of thumb." },
+  { id: "piccolo",      name: "Piccolo",         family: "Milk-forward",    recipe: { ristretto: 1, steamed_milk: 2 },                                    notes: "A small latte in a small glass, with about a third of the usual milk." },
+  { id: "latte_macc",   name: "Latte Macchiato", family: "Milk-forward",    recipe: { steamed_milk: 4, milk_foam: 2, espresso: 1 },                       notes: "Frothed milk “marked” by espresso poured in last. The reverse of an espresso macchiato." },
   { id: "latte",        name: "Latte",           family: "Milk-forward",    recipe: { espresso: 1, steamed_milk: 5, milk_foam: 1 },                       notes: "Mostly steamed milk over an espresso, with a thin foam cap." },
 
   { id: "mocha",        name: "Café Mocha",      family: "Sweet & rich",    recipe: { chocolate: 1, espresso: 1, steamed_milk: 4, whipped_cream: 1 },     notes: "Espresso with chocolate syrup and steamed milk, often crowned with whipped cream." },
-  { id: "vienna",       name: "Vienna",          family: "Sweet & rich",    recipe: { espresso: 2, whipped_cream: 2, cocoa: 1 },                          notes: "Two shots topped with mountains of whipped cream and a dusting of cocoa. The Wiener Melange's richer cousin." },
-  { id: "cubano",       name: "Café Cubano",     family: "Sweet & rich",    recipe: { sugar: 1, espresso: 1 },                                            notes: "Espresso pulled directly onto sugar and whipped into an \"espuma\". Fiercely sweet." },
+  { id: "con_panna",    name: "Espresso con Panna", family: "Sweet & rich", recipe: { espresso: 2, whipped_cream: 1 },                                    notes: "Espresso topped with a spoonful of whipped cream. “Con panna” is Italian for “with cream”." },
+  { id: "marocchino",   name: "Marocchino",      family: "Sweet & rich",    recipe: { cocoa: 1, espresso: 1, milk_foam: 1 },                              notes: "Espresso in a small glass with cocoa and a layer of milk foam. An Italian dessert-style coffee." },
+  { id: "cortadito",    name: "Cortadito",       family: "Sweet & rich",    recipe: { sugar: 1, espresso: 1, steamed_milk: 1 },                           notes: "A café cubano topped with steamed milk. Sweet, short and strong." },
+  { id: "vienna",       name: "Vienna",          family: "Sweet & rich",    recipe: { espresso: 2, hot_water: 1, whipped_cream: 2 },                          notes: "Vienna’s Einspänner: strong black coffee in a glass under a thick cap of whipped cream. Not the same as a Melange, which is a milk coffee." },
+  { id: "cubano",       name: "Café Cubano",     family: "Sweet & rich",    recipe: { sugar: 1, espresso: 1 },                                            notes: "Cuban coffee, traditionally brewed in a moka pot. The first drops are beaten with demerara sugar into a pale foam, the espuma, and the rest is poured over." },
   { id: "vanilla_latte",name: "Vanilla Latte",   family: "Sweet & rich",    recipe: { vanilla_syrup: 1, espresso: 1, steamed_milk: 5, milk_foam: 1 },     notes: "Latte sweetened with vanilla syrup." },
-  { id: "caramel_macc", name: "Caramel Macchiato",family:"Sweet & rich",    recipe: { vanilla_syrup: 1, steamed_milk: 4, espresso: 1, caramel_syrup: 1, milk_foam: 1 }, notes: "Vanilla-sweetened milk, espresso \"marked\" on top, then a caramel drizzle. A Starbucks classic." },
+  { id: "caramel_macc", name: "Caramel Macchiato",family:"Sweet & rich",    recipe: { vanilla_syrup: 1, steamed_milk: 4, espresso: 1, caramel_syrup: 1, milk_foam: 1 }, notes: "Vanilla-sweetened steamed milk “marked” with espresso and finished with a caramel drizzle. Created by Starbucks in 1996 for its 25th anniversary." },
 
-  { id: "oat_latte",    name: "Oat Latte",       family: "Alt milk",        recipe: { espresso: 1, oat_milk: 5, milk_foam: 1 },                           notes: "Latte made with oat milk. The default plant-milk in third-wave cafés — steams to a silky microfoam." },
+  { id: "oat_latte",    name: "Oat Latte",       family: "Alt milk",        recipe: { espresso: 1, oat_milk: 5, milk_foam: 1 },                           notes: "Latte made with oat milk, a popular plant milk in specialty cafés. Barista versions steam to a silky microfoam." },
   { id: "almond_latte", name: "Almond Latte",    family: "Alt milk",        recipe: { espresso: 1, almond_milk: 5, milk_foam: 1 },                       notes: "Latte made with almond milk. Nutty, slightly thinner texture than oat." },
-  { id: "soy_latte",    name: "Soy Latte",       family: "Alt milk",        recipe: { espresso: 1, soy_milk: 5, milk_foam: 1 },                           notes: "Latte with soy milk — the original specialty alt-milk." },
-  { id: "pistachio_latte",name:"Pistachio Latte",family: "Alt milk",        recipe: { espresso: 1, pistachio_oat_milk: 5, milk_foam: 1 },                 notes: "Latte with sweet pistachio-oat milk. A 2020s flavor-bar staple." },
+  { id: "soy_latte",    name: "Soy Latte",       family: "Alt milk",        recipe: { espresso: 1, soy_milk: 5, milk_foam: 1 },                           notes: "Latte made with soy milk, one of the longest-established dairy alternatives." },
+  { id: "pistachio_latte",name:"Pistachio Latte",family: "Alt milk",        recipe: { espresso: 1, pistachio_oat_milk: 5, milk_foam: 1 },                 notes: "Latte made with sweet pistachio-oat milk." },
 
   { id: "affogato",     name: "Affogato",        family: "With ice cream",  recipe: { espresso: 2, ice_cream: 2 },                                        notes: "A scoop of vanilla ice cream \"drowned\" (affogato) in hot espresso. Dessert and coffee in one cup." },
 
   { id: "iced_latte",   name: "Iced Latte",      family: "Iced",            recipe: { espresso: 1, cold_milk: 4, ice: 3 },                                notes: "Espresso poured over cold milk and ice." },
   { id: "iced_americano",name:"Iced Americano",  family: "Iced",            recipe: { espresso: 1, cold_water: 3, ice: 3 },                               notes: "Espresso over cold water and ice. Brisk and clean." },
-  { id: "cold_brew",    name: "Cold Brew",       family: "Iced",            recipe: { cold_brew: 4 },                                                     notes: "Coffee steeped in cold water for 12–24 hours. Mellow, low-acid, no espresso machine needed." },
+  { id: "cold_brew",    name: "Cold Brew",       family: "Iced",            recipe: { cold_brew: 4 },                                                     notes: "Coffee steeped in cold or room-temperature water for many hours, often 12–24. Tastes mellow, less sour and bitter than hot coffee; its pH is about the same." },
 
-  { id: "irish",        name: "Irish Coffee",    family: "Spirited",        recipe: { espresso: 2, whisky: 1, sugar: 1, whipped_cream: 2 },               notes: "Hot coffee with Irish whiskey, sweetened, with a layer of cream floated on top. Invented at Foynes Airport, Ireland in 1943." },
+  { id: "irish",        name: "Irish Coffee",    family: "Spirited",        recipe: { espresso: 1, hot_water: 3, whisky: 2, sugar: 1, whipped_cream: 2 },               notes: "Hot coffee with Irish whiskey and sugar, under a layer of cream floated on top. Credited to chef Joe Sheridan at the Foynes flying-boat terminal, Ireland, in 1943." },
+];
+
+/* ============================================================
+   KNOWLEDGE — what the numbers above rest on. REFS is the bibliography (Vancouver style, every DOI
+   checked against Crossref); KNOW is one card per fact, citing REFS by id.
+   ============================================================ */
+const REFS = [
+  { id: "inei", cite: "Istituto Nazionale Espresso Italiano. The certified Italian espresso and cappuccino. Brescia: INEI. Archived 16 Oct 2025.", url: "http://web.archive.org/web/20251016010047/https://www.espressoitaliano.org/files/File/istituzionale_inei_hq_en.pdf" },
+  { id: "wbc", cite: "World Coffee Championships. 2026 World Barista Championship official rules and regulations.", url: "https://wcc.coffee/s/2026-World-Barista-Championship-Official-Rules-and-Regulations.pdf" },
+  { id: "sca", cite: "Fasman D. Defining the ever-changing espresso. 25 Magazine. Issue 3. Specialty Coffee Association.", url: "https://sca.coffee/sca-news/25-magazine/issue-3/defining-ever-changing-espresso-25-magazine-issue-3-zyx36" },
+  { id: "mw", cite: "Merriam-Webster Dictionary. Entries: americano, cappuccino, macchiato, affogato, doppio, flat white, Irish coffee.", url: "https://www.merriam-webster.com/dictionary/americano" },
+  { id: "irishtimes", cite: "McElwain A. What’s so American about an americano? The Irish Times. 5 Oct 2019.", url: "https://www.irishtimes.com/life-and-style/food-and-drink/what-s-so-american-about-an-americano-1.4029831" },
+  { id: "vandyk", cite: "Van Dyk GC. Who invented the flat white? Italian sugar farmers from regional Queensland likely played a big role. The Conversation. 2 Apr 2024.", url: "https://theconversation.com/who-invented-the-flat-white-italian-sugar-farmers-from-regional-queensland-likely-played-a-big-role-224747" },
+  { id: "nzherald", cite: "Dixon G. The birth of the cool. NZ Herald. 21 Jul 2008.", url: "https://www.nzherald.co.nz/lifestyle/the-birth-of-the-cool/7YR5Q3SN37C34INAPDSRUBQ63E/" },
+  { id: "iba", cite: "International Bartenders Association. Irish Coffee: IBA official cocktail.", url: "https://iba-world.com/iba-cocktail/irish-coffee/" },
+  { id: "foynes", cite: "Foynes Flying Boat & Maritime Museum. The origin of Irish coffee.", url: "https://www.flyingboatmuseum.com/irish-coffee-centre/" },
+  { id: "austria", cite: "Austria Tourism. Coffeehouse culture.", url: "https://www.austria.info/en-us/inspiration/coffeehouse-culture/" },
+  { id: "wienwiki", cite: "City of Vienna. Wien Geschichte Wiki: Kaffeespezialitäten.", url: "https://www.geschichtewiki.wien.gv.at/Kaffeespezialitäten" },
+  { id: "britannica", cite: "Hudson M. Café cubano. Encyclopaedia Britannica.", url: "https://www.britannica.com/topic/Cafe-Cubano" },
+  { id: "starbucks", cite: "Starbucks. Starbucks introduces two new macchiato beverages for spring. 2017. Archived copy.", url: "http://web.archive.org/web/20181224005556/https://news.starbucks.com/news/starbucks-new-macchiato-beverages-2017" },
+  { id: "lavazza", cite: "Lavazza. The most popular types of coffee drinks in Italy.", url: "https://www.lavazzausa.com/en/recipes-and-coffee-hacks/popular-types-coffee-drinks-italy" },
+  { id: "sbs", cite: "Knight D. Flat white leaving you flat? Try this. SBS Food. 25 Jul 2017.", url: "https://www.sbs.com.au/food/article/flat-white-leaving-you-flat-try-this/3lhsres1c" },
+  { id: "chambers2016", cite: "Chambers E 4th, Sanchez K, Phan UXT, Miller R, Civille GV, Di Donfrancesco B. Development of a “living” lexicon for descriptive sensory analysis of brewed coffee. J Sens Stud. 2016;31(6):465-80. doi:10.1111/joss.12237", url: "https://doi.org/10.1111/joss.12237" },
+  { id: "wcr", cite: "World Coffee Research. Sensory Lexicon. 2nd ed. 2017.", url: "https://worldcoffeeresearch.org/resources/sensory-lexicon" },
+  { id: "keast2008", cite: "Keast RSJ. Modification of the bitterness of caffeine. Food Qual Prefer. 2008;19(5):465-72. doi:10.1016/j.foodqual.2008.02.002", url: "https://doi.org/10.1016/j.foodqual.2008.02.002" },
+  { id: "calvino1990", cite: "Calviño AM, García-Medina MR, Cometto-Muñiz JE. Interactions in caffeine–sucrose and coffee–sucrose mixtures: evidence of taste and flavor suppression. Chem Senses. 1990;15(5):505-19. doi:10.1093/chemse/15.5.505", url: "https://doi.org/10.1093/chemse/15.5.505" },
+  { id: "green2010", cite: "Green BG, Lim J, Osterhoff F, Blacher K, Nachtigal D. Taste mixture interactions: suppression, additivity, and the predominance of sweetness. Physiol Behav. 2010;101(5):731-7. doi:10.1016/j.physbeh.2010.08.013", url: "https://doi.org/10.1016/j.physbeh.2010.08.013" },
+  { id: "akiyama2009", cite: "Akiyama M, Murakami K, Ikeda M, Iwatsuki K, Wada A, Tokuno K, et al. Analysis of freshly brewed espresso using a retronasal aroma simulator and influence of milk addition. Food Sci Technol Res. 2009;15(3):233-44. doi:10.3136/fstr.15.233", url: "https://doi.org/10.3136/fstr.15.233" },
+  { id: "cleve2025", cite: "Cleve N, Gonzalez-Estanol K, Khomenko I, Pedrotti M, Cappellin L, Biasioli F, et al. Effects of roasting level and milk addition on in vivo aroma release and perception of coffee. J Agric Food Chem. 2025;73(22):13792-808. doi:10.1021/acs.jafc.4c12852", url: "https://doi.org/10.1021/acs.jafc.4c12852" },
+  { id: "dupas2006", cite: "Dupas CJ, Marsset-Baglieri AC, Ordonaud CS, Ducept FMG, Maillard MN. Coffee antioxidant properties: effects of milk addition and processing conditions. J Food Sci. 2006;71(3):S253-8. doi:10.1111/j.1365-2621.2006.tb15650.x", url: "https://doi.org/10.1111/j.1365-2621.2006.tb15650.x" },
+  { id: "schmieder2023", cite: "Schmieder BKL, Pannusch VB, Vannieuwenhuyse L, Briesen H, Minceva M. Influence of flow rate, particle size, and temperature on espresso extraction kinetics. Foods. 2023;12(15):2871. doi:10.3390/foods12152871", url: "https://doi.org/10.3390/foods12152871" },
+  { id: "gloess2013", cite: "Gloess AN, Schönbächler B, Klopprogge B, D’Ambrosio L, Chatelain K, Bongartz A, et al. Comparison of nine common coffee extraction methods: instrumental and sensory analysis. Eur Food Res Technol. 2013;236(4):607-27. doi:10.1007/s00217-013-1917-x", url: "https://doi.org/10.1007/s00217-013-1917-x" },
+  { id: "batali2022", cite: "Batali ME, Lim LX, Liang J, Yeager SE, Thompson AN, Han J, et al. Sensory analysis of full immersion coffee: cold brew is more floral, and less bitter, sour, and rubbery than hot brew. Foods. 2022;11(16):2440. doi:10.3390/foods11162440", url: "https://doi.org/10.3390/foods11162440" },
+  { id: "batali2021", cite: "Batali ME, Cotter AR, Frost SC, Ristenpart WD, Guinard JX. Titratable acidity, perceived sourness, and liking of acidity in drip brewed coffee. ACS Food Sci Technol. 2021;1(4):559-69. doi:10.1021/acsfoodscitech.0c00078", url: "https://doi.org/10.1021/acsfoodscitech.0c00078" },
+  { id: "rao2018", cite: "Rao NZ, Fuller M. Acidity and antioxidant activity of cold brew coffee. Sci Rep. 2018;8(1):16030. doi:10.1038/s41598-018-34392-w", url: "https://doi.org/10.1038/s41598-018-34392-w" },
+  { id: "cordoba2019", cite: "Cordoba N, Pataquiva L, Osorio C, Moreno FLM, Ruiz RY. Effect of grinding, extraction time and type of coffee on the physicochemical and flavour characteristics of cold brew coffee. Sci Rep. 2019;9(1):8440. doi:10.1038/s41598-019-44886-w", url: "https://doi.org/10.1038/s41598-019-44886-w" },
+  { id: "green1987", cite: "Green BG, Frankmann SP. The effect of cooling the tongue on the perceived intensity of taste. Chem Senses. 1987;12(4):609-19. doi:10.1093/chemse/12.4.609", url: "https://doi.org/10.1093/chemse/12.4.609" },
+  { id: "chapko2019", cite: "Chapko MJ, Seo HS. Characterizing product temperature-dependent sensory perception of brewed coffee beverages: descriptive sensory analysis. Food Res Int. 2019;121:612-21. doi:10.1016/j.foodres.2018.12.026", url: "https://doi.org/10.1016/j.foodres.2018.12.026" },
+  { id: "magwere2025", cite: "Magwere AA, Keast R, Gamlath S, Nandorfy DE, Pematilleke N, Gambetta JM. A comparative study of the sensory and physicochemical properties of cow milk and plant-based milk alternatives. J Food Sci. 2025;90(7):e70370. doi:10.1111/1750-3841.70370", url: "https://doi.org/10.1111/1750-3841.70370" },
+  { id: "chung2022", cite: "Chung YL, Kuo WY, Liou BK, Chen PC, Tseng YC, Huang RY, et al. Identifying sensory drivers of liking for plant-based milk coffees: implications for product development and application. J Food Sci. 2022;87(12):5418-29. doi:10.1111/1750-3841.16373", url: "https://doi.org/10.1111/1750-3841.16373" },
+  { id: "gupta2025", cite: "Gupta A, Keast R, Liem DG, Jadhav SR, Mahato DK, Gamlath S. Barista-quality plant-based milk for coffee: a comprehensive review of sensory and physicochemical characteristics. Beverages. 2025;11(1):24. doi:10.3390/beverages11010024", url: "https://doi.org/10.3390/beverages11010024" },
+  { id: "andueza2003", cite: "Andueza S, Maeztu L, Pascual L, Ibáñez C, de Peña MP, Cid C. Influence of extraction temperature on the final quality of espresso coffee. J Sci Food Agric. 2003;83(3):240-8. doi:10.1002/jsfa.1304", url: "https://doi.org/10.1002/jsfa.1304" },
+  { id: "klotz2020", cite: "Klotz JA, Winkler G, Lachenmeier DW. Influence of the brewing temperature on the taste of espresso. Foods. 2020;9(1):36. doi:10.3390/foods9010036", url: "https://doi.org/10.3390/foods9010036" },
+  { id: "kamath2008", cite: "Kamath S, Huppertz T, Houlihan AV, Deeth HC. The influence of temperature on the foaming of milk. Int Dairy J. 2008;18(10-11):994-1002. doi:10.1016/j.idairyj.2008.05.001", url: "https://doi.org/10.1016/j.idairyj.2008.05.001" },
+  { id: "huppertz2010", cite: "Huppertz T. Foaming properties of milk: a review of the influence of composition and processing. Int J Dairy Technol. 2010;63(4):477-88. doi:10.1111/j.1471-0307.2010.00629.x", url: "https://doi.org/10.1111/j.1471-0307.2010.00629.x" },
+  { id: "brown2019", cite: "Brown M, Laitano F, Williams C, Gibson B, Haw M, Sefcik J, et al. “Curdling” of soymilk in coffee: a study of the phase behaviour of soymilk coffee mixtures. Food Hydrocoll. 2019;95:462-7. doi:10.1016/j.foodhyd.2019.04.032", url: "https://doi.org/10.1016/j.foodhyd.2019.04.032" },
+  { id: "devnani2020", cite: "Devnani B, Ong L, Kentish S, Gras S. Heat induced denaturation, aggregation and gelation of almond proteins in skim and full fat almond milk. Food Chem. 2020;325:126901. doi:10.1016/j.foodchem.2020.126901", url: "https://doi.org/10.1016/j.foodchem.2020.126901" },
+  { id: "lee2002", cite: "Lee HS, O’Mahony M. At what temperatures do consumers like to drink coffee?: mixing methods. J Food Sci. 2002;67(7):2774-7. doi:10.1111/j.1365-2621.2002.tb08814.x", url: "https://doi.org/10.1111/j.1365-2621.2002.tb08814.x" },
+  { id: "brown2008", cite: "Brown F, Diller KR. Calculating the optimum temperature for serving hot beverages. Burns. 2008;34(5):648-54. doi:10.1016/j.burns.2007.09.012", url: "https://doi.org/10.1016/j.burns.2007.09.012" },
+  { id: "ristenpart2022", cite: "Ristenpart WD, Cotter AR, Guinard JX. Impact of beverage temperature on consumer preferences for black coffee. Sci Rep. 2022;12(1):20621. doi:10.1038/s41598-022-23904-4", url: "https://doi.org/10.1038/s41598-022-23904-4" },
+  { id: "loomis2016", cite: "Loomis D, Guyton KZ, Grosse Y, Lauby-Secretan B, El Ghissassi F, Bouvard V, et al. Carcinogenicity of drinking coffee, mate, and very hot beverages. Lancet Oncol. 2016;17(7):877-8. doi:10.1016/S1470-2045(16)30239-X", url: "https://doi.org/10.1016/S1470-2045(16)30239-X" },
+  { id: "iarc", cite: "International Agency for Research on Cancer. IARC Monographs evaluate drinking coffee, maté, and very hot beverages. Press release 244. 15 Jun 2016.", url: "https://www.iarc.who.int/wp-content/uploads/2018/07/pr244_E.pdf" },
+  { id: "fuller2017", cite: "Fuller M, Rao NZ. The effect of time, roasting temperature, and grind size on caffeine and chlorogenic acid concentrations in cold brew coffee. Sci Rep. 2017;7(1):17979. doi:10.1038/s41598-017-18247-4", url: "https://doi.org/10.1038/s41598-017-18247-4" },
+  { id: "usda", cite: "U.S. Department of Agriculture, Agricultural Research Service. FoodData Central.", url: "https://fdc.nal.usda.gov/" },
+  { id: "desbrow2019", cite: "Desbrow B, Hall S, Irwin C. Caffeine content of Nespresso pod coffee. Nutr Health. 2019;25(1):3-7. doi:10.1177/0260106018810941", url: "https://doi.org/10.1177/0260106018810941" },
+  { id: "desbrow2007", cite: "Desbrow B, Hughes R, Leveritt M, Scheelings P. An examination of consumer exposure to caffeine from retail coffee outlets. Food Chem Toxicol. 2007;45(9):1588-92. doi:10.1016/j.fct.2007.02.020", url: "https://doi.org/10.1016/j.fct.2007.02.020" },
+  { id: "crozier2012", cite: "Crozier TWM, Stalmach A, Lean MEJ, Crozier A. Espresso coffees, caffeine and chlorogenic acid intake: potential health implications. Food Funct. 2012;3(1):30-3. doi:10.1039/c1fo10240k", url: "https://doi.org/10.1039/c1fo10240k" },
+  { id: "ludwig2014", cite: "Ludwig IA, Mena P, Calani L, Cid C, Del Rio D, Lean MEJ, et al. Variations in caffeine and chlorogenic acid contents of coffees: what are we drinking? Food Funct. 2014;5(8):1718-26. doi:10.1039/c4fo00290c", url: "https://doi.org/10.1039/c4fo00290c" },
+  { id: "efsa2015", cite: "EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA). Scientific Opinion on the safety of caffeine. EFSA J. 2015;13(5):4102. doi:10.2903/j.efsa.2015.4102", url: "https://doi.org/10.2903/j.efsa.2015.4102" },
+  { id: "who2015", cite: "World Health Organization. Guideline: sugars intake for adults and children. Geneva: WHO; 2015.", url: "https://www.who.int/publications/i/item/9789241549028" },
+  { id: "nawrot2003", cite: "Nawrot P, Jordan S, Eastwood J, Rotstein J, Hugenholtz A, Feeley M. Effects of caffeine on human health. Food Addit Contam. 2003;20(1):1-30. doi:10.1080/0265203021000007840", url: "https://doi.org/10.1080/0265203021000007840" },
+  { id: "drake2013", cite: "Drake C, Roehrs T, Shambroom J, Roth T. Caffeine effects on sleep taken 0, 3, or 6 hours before going to bed. J Clin Sleep Med. 2013;9(11):1195-200. doi:10.5664/jcsm.3170", url: "https://doi.org/10.5664/jcsm.3170" },
+  { id: "nehlig2018", cite: "Nehlig A. Interindividual differences in caffeine metabolism and factors driving caffeine consumption. Pharmacol Rev. 2018;70(2):384-411. doi:10.1124/pr.117.014407", url: "https://doi.org/10.1124/pr.117.014407" },
+  { id: "eu1169", cite: "Regulation (EU) No 1169/2011 of the European Parliament and of the Council on the provision of food information to consumers. Annex II: substances or products causing allergies or intolerances.", url: "https://eur-lex.europa.eu/eli/reg/2011/1169/oj" },
+  { id: "fda", cite: "U.S. Food and Drug Administration. Food allergies.", url: "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/food-allergies" },
+  { id: "codex", cite: "Codex Alimentarius Commission. Standard for foods for special dietary use for persons intolerant to gluten. CXS 118-1979.", url: "https://www.ruokavirasto.fi/globalassets/yritykset/elintarvikeala/valmistus/elintarvikeryhmat/erityisille-ryhmille-tarkoitetut-elintarvikkeet/vanhat-erityisruokavaliovalmisteet/gluteenittomat-ja-erittain-vahagluteeniset-elintarvikkeet/codex_cxs_118e.pdf" },
+  { id: "koerner2011", cite: "Koerner TB, Cléroux C, Poirier C, Cantin I, Alimkulov A, Elamparo H. Gluten contamination in the Canadian commercial oat supply. Food Addit Contam Part A. 2011;28(6):705-10. doi:10.1080/19440049.2011.579626", url: "https://doi.org/10.1080/19440049.2011.579626" },
+  { id: "pinto2017", cite: "Pinto-Sánchez MI, Causada-Calo N, Bercik P, Ford AC, Murray JA, Armstrong D, et al. Safety of adding oats to a gluten-free diet for patients with celiac disease: systematic review and meta-analysis of clinical and observational studies. Gastroenterology. 2017;153(2):395-409.e3. doi:10.1053/j.gastro.2017.04.009", url: "https://doi.org/10.1053/j.gastro.2017.04.009" },
+  { id: "bedford2017", cite: "Bedford B, Yu Y, Wang X, Garber EAE, Jackson LS. A limited survey of dark chocolate bars obtained in the United States for undeclared milk and peanut allergens. J Food Prot. 2017;80(4):692-702. doi:10.4315/0362-028X.JFP-16-443", url: "https://doi.org/10.4315/0362-028X.JFP-16-443" },
+  { id: "whoalcohol", cite: "World Health Organization. Alcohol: fact sheet.", url: "https://www.who.int/news-room/fact-sheets/detail/alcohol" },
+  { id: "whoelena", cite: "World Health Organization. Restricting caffeine intake during pregnancy. e-Library of Evidence for Nutrition Actions.", url: "https://www.who.int/tools/elena/interventions/caffeine-pregnancy" },
+  { id: "xue2017", cite: "Xue N, Khodaparast S, Zhu L, Nunes JK, Kim H, Stone HA. Laboratory layered latte. Nat Commun. 2017;8(1):1960. doi:10.1038/s41467-017-01852-2", url: "https://doi.org/10.1038/s41467-017-01852-2" },
+  { id: "mathijssen2023", cite: "Mathijssen AJTM, Lisicki M, Prakash VN, Mossige EJL. Culinary fluid mechanics and other currents in food science. Rev Mod Phys. 2023;95(2):025004. doi:10.1103/RevModPhys.95.025004", url: "https://doi.org/10.1103/RevModPhys.95.025004" },
+  { id: "parmar2021", cite: "Parmar P, Lopez-Villalobos N, Tobin JT, Murphy E, Buckley F, Crowley SV, et al. Effect of temperature on raw whole milk density and its potential impact on milk payment in the dairy industry. Int J Food Sci Technol. 2021;56(5):2415-22. doi:10.1111/ijfs.14869", url: "https://doi.org/10.1111/ijfs.14869" },
+  { id: "usdasucrose", cite: "U.S. Department of Agriculture, Agricultural Marketing Service. Sucrose conversion table. Appendix XV.", url: "https://www.ams.usda.gov/sites/default/files/media/SucroseConversionTableXV.pdf" },
+  { id: "illy2011", cite: "Illy E, Navarini L. Neglected food bubbles: the espresso coffee foam. Food Biophys. 2011;6(3):335-48. doi:10.1007/s11483-011-9220-5", url: "https://doi.org/10.1007/s11483-011-9220-5" },
+  { id: "mayer2012", cite: "Mayer HC, Krechetnikov R. Walking with coffee: why does it spill? Phys Rev E. 2012;85(4):046117. doi:10.1103/PhysRevE.85.046117", url: "https://doi.org/10.1103/PhysRevE.85.046117" },
+  { id: "sauret2015", cite: "Sauret A, Boulogne F, Cappello J, Dressaire E, Stone HA. Damping of liquid sloshing by foams. Phys Fluids. 2015;27(2):022103. doi:10.1063/1.4907048", url: "https://doi.org/10.1063/1.4907048" },
+  { id: "poole2017", cite: "Poole R, Kennedy OJ, Roderick P, Fallowfield JA, Hayes PC, Parkes J. Coffee consumption and health: umbrella review of meta-analyses of multiple health outcomes. BMJ. 2017;359:j5024. doi:10.1136/bmj.j5024", url: "https://doi.org/10.1136/bmj.j5024" },
+  { id: "grosso2017", cite: "Grosso G, Godos J, Galvano F, Giovannucci EL. Coffee, caffeine, and health outcomes: an umbrella review. Annu Rev Nutr. 2017;37:131-56. doi:10.1146/annurev-nutr-071816-064941", url: "https://doi.org/10.1146/annurev-nutr-071816-064941" },
+  { id: "cameron2020", cite: "Cameron MI, Morisco D, Hofstetter D, Uman E, Wilkinson J, Kennedy ZC, et al. Systematically improving espresso: insights from mathematical modeling and experiment. Matter. 2020;2(3):631-48. doi:10.1016/j.matt.2019.12.019", url: "https://doi.org/10.1016/j.matt.2019.12.019" },
+  { id: "vanga2018", cite: "Vanga SK, Raghavan V. How well do plant based alternatives fare nutritionally compared to cow’s milk? J Food Sci Technol. 2018;55(1):10-20. doi:10.1007/s13197-017-2915-y", url: "https://doi.org/10.1007/s13197-017-2915-y" },
+  { id: "poore2018", cite: "Poore J, Nemecek T. Reducing food’s environmental impacts through producers and consumers. Science. 2018;360(6392):987-92. doi:10.1126/science.aaq0216", url: "https://doi.org/10.1126/science.aaq0216" },
+  { id: "malik2022", cite: "Malik VS, Hu FB. The role of sugar-sweetened beverages in the global epidemics of obesity and chronic diseases. Nat Rev Endocrinol. 2022;18(4):205-18. doi:10.1038/s41574-021-00627-6", url: "https://doi.org/10.1038/s41574-021-00627-6" }
+];
+const KNOW = [
+  { topic: "Drinks", title: "Espresso, by the standards", value: "25–30 ml", text: "Italy’s certified espresso is 25 ml from 7 g of coffee in about 25 seconds. World Barista Championship rules say about 30 ml, which is the shot this app uses.", refs: ["inei", "wbc", "sca"] },
+  { topic: "Drinks", title: "Cappuccino", value: "1 : 4", text: "The Italian standard pours 100 ml of cold milk, steamed to about 125 ml, over 25 ml of espresso. “Equal thirds” is a rule of thumb whose amounts vary.", refs: ["inei", "lavazza"], fix: "Note corrected" },
+  { topic: "Drinks", title: "Flat white", value: "1985", text: "Australia and New Zealand both claim it. The best-documented early menu is Sydney, 1985; a rival Auckland claim dates to 1988.", refs: ["vandyk", "nzherald"], fix: "Note corrected" },
+  { topic: "Drinks", title: "Americano", value: "1943", text: "The name means “American coffee” and is first recorded in 1943. The story of wartime soldiers watering down Italian espresso has thin evidence behind it.", refs: ["mw", "irishtimes"], fix: "Note corrected" },
+  { topic: "Drinks", title: "Irish coffee", value: "1943", text: "Credited to chef Joe Sheridan at the Foynes flying-boat terminal. The bartenders’ official recipe is 120 ml hot coffee, 50 ml whiskey, 50 ml cream and a teaspoon of sugar.", refs: ["foynes", "iba"], fix: "Recipe corrected" },
+  { topic: "Drinks", title: "Vienna coffee", value: "", text: "What cafés abroad call a Vienna coffee is the Einspänner: black coffee in a glass under whipped cream. A Melange is half coffee, half milk.", refs: ["austria", "wienwiki"], fix: "Recipe corrected" },
+  { topic: "Drinks", title: "Café cubano", value: "", text: "Traditionally brewed in a moka pot. The first drops are beaten with demerara sugar into a pale foam, the espuma, and the rest is poured over. With steamed milk it is a cortadito.", refs: ["britannica"], fix: "Note corrected" },
+  { topic: "Drinks", title: "Caramel macchiato", value: "1996", text: "Created by Starbucks for its 25th anniversary and planned to run for only eight weeks.", refs: ["starbucks"] },
+  { topic: "Drinks", title: "Piccolo and marocchino", value: "", text: "A piccolo is a latte with about a third of the milk. A marocchino is espresso with cocoa and a layer of foam. Both were added from published descriptions.", refs: ["sbs", "lavazza"], fix: "Added" },
+  { topic: "Taste", title: "The radar’s axes", value: "6", text: "Sweet, sour, bitter, roasted and body come from the World Coffee Research lexicon: 110 attributes defined by a trained panel. Creaminess is this app’s own axis for milk drinks.", refs: ["chambers2016", "wcr"], fix: "Note corrected" },
+  { topic: "Taste", title: "Milk softens bitterness", value: "40–50%", text: "Caffeine tasted 40–50% less bitter in milk than in water. Fat was not the cause: bitterness rose as milk fat went up. In coffee, milk proteins also bind chlorogenic acids.", refs: ["keast2008", "dupas2006"] },
+  { topic: "Taste", title: "Sugar masks bitterness", value: "−47%", text: "A sucrose solution of about 8.6% cut caffeine’s bitterness by 47%. More sugar suppresses more, while coffee does not dull the sweetness in return.", refs: ["keast2008", "calvino1990", "green2010"] },
+  { topic: "Taste", title: "Milk mutes roast", value: "", text: "Adding milk to espresso lowered smoky-roast aroma, and 30% cow or oat milk reduced how roasted, burnt and bitter coffee tasted.", refs: ["akiyama2009", "cleve2025"] },
+  { topic: "Taste", title: "Ristretto is not milder", value: "×1.4", text: "A ristretto holds less caffeine in total but about 1.4 times more per millilitre than an espresso, and concentration tracks bitterness. Its bitterness score was raised to match.", refs: ["schmieder2023", "gloess2013"], fix: "Score corrected" },
+  { topic: "Taste", title: "Cold brew", value: "", text: "At equal strength, hot-brewed coffee tasted more bitter and sour and cold brew more floral. The pH is about the same; cold brew simply holds fewer total acids.", refs: ["batali2022", "rao2018", "cordoba2019", "batali2021"], fix: "Note corrected" },
+  { topic: "Taste", title: "Cold dulls sweet and bitter", value: "", text: "Cooling the tongue reduced sweetness and bitterness but not sourness, and 18 of 32 coffee attributes shifted between 70 and 25 °C. The radar does not model this.", refs: ["green1987", "chapko2019"] },
+  { topic: "Taste", title: "Plant milks in coffee", value: "", text: "Trained tasters found soy beany, almond and oat nutty and cereal-like, and cow’s milk among the creamiest. In coffee, oat and soy read closest to ordinary milk.", refs: ["magwere2025", "chung2022", "gupta2025"] },
+  { topic: "Taste", title: "What is still a guess", value: "", text: "Every 0–5 score is this app’s estimate, and so is milk’s effect on acidity: none of the studies cited here measured sourness in milk coffee.", refs: [] },
+  { topic: "Brewing", title: "Brew water", value: "90–96 °C", text: "Barista competition rules set 90.5–96 °C and the Italian standard 88 °C. One trial picked 92 °C as best; in another, most tasters could not tell 80 °C from 93 °C.", refs: ["wbc", "inei", "andueza2003", "klotz2020"] },
+  { topic: "Brewing", title: "Shot time", value: "20–30 s", text: "Published definitions give 20–30 seconds, or 25 ± 5. No standard sets a ristretto time; the 15–20 seconds shown in the brew guide is convention.", refs: ["sca", "inei"] },
+  { topic: "Brewing", title: "Steaming milk", value: "55–65 °C", text: "The Italian cappuccino standard steams milk to about 55 °C. Skim-milk foam is most stable formed near 45 °C, and milk fat harms foam most when it is partly solid.", refs: ["inei", "kamath2008", "huppertz2010"] },
+  { topic: "Brewing", title: "Why soy can curdle", value: "", text: "Soy drink separates in coffee at high temperature and recovers as it cools. Acidity and the ratio of soy to coffee matter too, so heat alone is not the cause.", refs: ["brown2019", "gupta2025"] },
+  { topic: "Brewing", title: "Almond drink and heat", value: "55 °C", text: "Held above 55 °C, almond proteins unfold and clump, making the drink less stable. That was 30 minutes of holding, so the app’s 50–55 °C is a cautious estimate.", refs: ["devnani2020"] },
+  { topic: "Brewing", title: "Served is not preferred", value: "≈ 60 °C", text: "The temperatures shown are fresh in the cup. Drinkers preferred coffee near 60 °C, 58–66 °C pleased the most people, and only above 70 °C did most find it too hot.", refs: ["lee2002", "ristenpart2022", "brown2008"], fix: "Label corrected" },
+  { topic: "Brewing", title: "Very hot drinks", value: "> 65 °C", text: "IARC classes drinking very hot beverages, above 65 °C, as probably carcinogenic, on limited evidence mostly from tea and maté. Coffee itself is not classifiable.", refs: ["loomis2016", "iarc"], fix: "Caution added" },
+  { topic: "Brewing", title: "Cold brew time", value: "6–7 h", text: "At room temperature, caffeine and chlorogenic acid levelled off after 6–7 hours. In a 14–22 hour trial, 14 hours with a coarse grind scored best.", refs: ["fuller2017", "cordoba2019"] },
+  { topic: "Nutrition", title: "Caffeine in a shot", value: "63 mg", text: "USDA lists 212 mg per 100 g of espresso, about 63 mg in 30 ml. Pod espressos measured 66 mg and ristretto serves 51 mg.", refs: ["usda", "desbrow2019"] },
+  { topic: "Nutrition", title: "Café shots vary", value: "25–322 mg", text: "Ninety-seven café espressos averaged 106 mg and ranged from 25 to 214. In another survey one cup held 322 mg. Any per-cup figure here is an estimate.", refs: ["desbrow2007", "crozier2012", "ludwig2014"] },
+  { topic: "Nutrition", title: "Cold brew caffeine", value: "30 mg / 30 ml", text: "Lab cold brew at 1 g of coffee per 10 ml of water reached 930–1,230 mg per litre. The app had 15 mg per part, half of that.", refs: ["fuller2017"], fix: "Value corrected" },
+  { topic: "Nutrition", title: "How much caffeine", value: "200 · 400 mg", text: "EFSA finds no safety concern for healthy adults in single doses up to 200 mg or 400 mg across a day. In pregnancy its figure is 200 mg a day from all sources.", refs: ["efsa2015", "nawrot2003"], fix: "Wording corrected" },
+  { topic: "Nutrition", title: "Free sugars", value: "25–50 g", text: "WHO recommends keeping free sugars under 10% of daily energy and suggests under 5%, roughly 25 g. Milk’s own lactose does not count; syrup and sugar do.", refs: ["who2015"], fix: "Wording corrected" },
+  { topic: "Nutrition", title: "Chocolate syrup", value: "110 kcal", text: "USDA gives 279 kcal per 100 g, about 110 kcal in a 30 ml part. The app had 75. Whipped cream, milk, soy, oat and cocoa were re-derived from USDA too.", refs: ["usda"], fix: "Value corrected" },
+  { topic: "Nutrition", title: "Caffeine and sleep", value: "6 h", text: "400 mg of caffeine taken six hours before bed still disrupted sleep. People also clear caffeine at very different rates, by genes, smoking, hormones and medication.", refs: ["drake2013", "nehlig2018"] },
+  { topic: "Nutrition", title: "What is still a guess", value: "", text: "Pistachio-oat drink and caramel syrup have no reference entry, and foam is taken as one third milk by volume. Branded barista oat drinks may differ from the generic value used.", refs: ["usda"] },
+  { topic: "Cautions", title: "Major allergens", value: "", text: "Milk, soy, eggs and tree nuts such as almond and pistachio are on both the EU and US lists of allergens that must be declared.", refs: ["eu1169", "fda"] },
+  { topic: "Cautions", title: "Oats and gluten", value: "88%", text: "EU law lists oats among gluten-containing cereals. In Canada 88% of commercial oat samples exceeded the 20 mg/kg gluten-free limit; uncontaminated oats suit most coeliac patients.", refs: ["eu1169", "koerner2011", "codex", "pinto2017"], fix: "Wording corrected" },
+  { topic: "Cautions", title: "Traces the label omits", value: "33%", text: "A third of dark chocolate bars that did not mention milk contained it. “May contain” statements are voluntary, so the app now says “no allergens flagged”, not “none”.", refs: ["bedford2017", "fda"], fix: "Wording corrected" },
+  { topic: "Cautions", title: "Alcohol", value: "9.5 g", text: "A 30 ml part of 40% whiskey holds 30 × 0.40 × 0.789 = 9.5 g of ethanol. WHO states that no level of alcohol consumption is free of risk.", refs: ["whoalcohol"] },
+  { topic: "Cautions", title: "Children and pregnancy", value: "3 mg/kg", text: "EFSA proposes 3 mg of caffeine per kg of body weight a day for children and teenagers. WHO advises pregnant women taking more than 300 mg a day to cut down.", refs: ["efsa2015", "whoelena"] },
+  { topic: "Layers", title: "Milk sits under espresso", value: "", text: "Milk is denser than espresso at the same temperature, so coffee floats on it. The cup used to draw espresso at the bottom of milk drinks; milk now sits below.", refs: ["xue2017", "mathijssen2023", "parmar2021"], fix: "Order corrected" },
+  { topic: "Layers", title: "Syrup sinks", value: "≈ 1.3 g/ml", text: "Sugar syrups of 60–65 °Brix have a specific gravity near 1.3, well above milk at about 1.03. They stay at the bottom until stirred.", refs: ["usdasucrose", "parmar2021"] },
+  { topic: "Layers", title: "The layered latte", value: "", text: "Pour espresso into warm milk fast enough and stacked bands form within minutes, by the double-diffusive convection also seen in oceans. Pour slowly and none form.", refs: ["xue2017"] },
+  { topic: "Layers", title: "What really mixes", value: "", text: "Espresso and water mix completely, and so do whiskey and coffee. The cup draws them as separate bands only to show the recipe.", refs: ["mathijssen2023"] },
+  { topic: "Layers", title: "Crema", value: "≥ 10%", text: "Crema is a foam over an oil-in-water emulsion carrying fine coffee particles, and makes up at least a tenth of a shot.", refs: ["illy2011"] },
+  { topic: "Layers", title: "Why coffee spills", value: "", text: "Physicists have modelled why coffee spills when you walk with it. One finding you can use: a few layers of foam bubbles on top damp the sloshing.", refs: ["mayer2012", "sauret2015"] },
+  { topic: "Health", title: "Coffee and health", value: "3–4 cups", text: "Across 201 meta-analyses, coffee was linked with benefit more often than harm, most at three to four cups a day. These are associations, not proof of cause.", refs: ["poole2017", "grosso2017"] },
+  { topic: "Health", title: "Better espresso, less coffee", value: "", text: "A model tested in a café showed that grinding very fine makes flow uneven and shots less repeatable. The authors set out a way to make espresso more consistent with less wasted coffee.", refs: ["cameron2020"] },
+  { topic: "Health", title: "Plant drinks against milk", value: "", text: "Plant drinks are not a like-for-like nutritional swap for cow’s milk. Across 38,700 farms, even the lowest-impact animal products typically exceeded plant substitutes.", refs: ["vanga2018", "poore2018"] },
+  { topic: "Health", title: "Sugary drinks", value: "", text: "Habitual sugar-sweetened drinks are linked to weight gain and a higher risk of type 2 diabetes and cardiovascular disease.", refs: ["malik2022", "who2015"] }
 ];
 
 /* ============================================================
@@ -897,12 +1143,12 @@ const AXES = [
 ];
 const TASTE = {
   espresso:           { s: [1, 3, 4, 3, 5, 1], notes: ["roasty", "dark cocoa", "bright"] },
-  ristretto:          { s: [2, 3, 3, 4, 5, 1], notes: ["syrupy", "caramelised", "intense"] },
-  cold_brew:          { s: [2, 1, 2, 2, 3, 0], notes: ["smooth", "chocolatey", "floral"] },
+  ristretto:          { s: [1, 3, 4, 4, 5, 1], notes: ["syrupy", "intense", "roasty"] },
+  cold_brew:          { s: [2, 1, 2, 2, 3, 0], notes: ["smooth", "mellow", "floral"] },
   hot_water:          { s: [0, 0, 0, 0, 0, 0], notes: [] },
   cold_water:         { s: [0, 0, 0, 0, 0, 0], notes: [] },
   ice:                { s: [0, 0, 0, 0, 0, 0], notes: ["chilled"] },
-  steamed_milk:       { s: [2, 0, 0, 3, 0, 4], notes: ["milky", "sweet-caramel", "velvety"] },
+  steamed_milk:       { s: [2, 0, 0, 3, 0, 4], notes: ["milky", "sweet", "velvety"] },
   cold_milk:          { s: [1, 0, 0, 3, 0, 4], notes: ["milky", "fresh"] },
   oat_milk:           { s: [2, 0, 0, 3, 0, 3], notes: ["oaty", "malty", "cereal"] },
   almond_milk:        { s: [1, 0, 1, 1, 0, 1], notes: ["nutty", "marzipan"] },
@@ -940,7 +1186,7 @@ function tasteNotes(cup) {
 /* ============================================================
    UI STATE — one phase and one build step on screen at a time
    ============================================================ */
-const ui = { phase: "pick", step: 0, page: 0, ingPage: 0, mPage: 0, noteOpen: false, target: null, targetTouched: false, drag: null, focusH: null };
+const ui = { phase: "pick", step: 0, page: 0, ingPage: 0, mPage: 0, kPage: 0, noteOpen: false, target: null, targetTouched: false, drag: null, focusH: null };
 const $ = id => document.getElementById(id);
 const stagesInUse = STAGES.filter(s => Object.values(INGREDIENTS).some(i => i.stage === s.id));
 const byDensity = entries => entries.sort((a, b) => INGREDIENTS[a[0]].density - INGREDIENTS[b[0]].density);
@@ -950,7 +1196,7 @@ const shortName = id => { const n = INGREDIENTS[id].name; return n.length <= 12 
 /* ============================================================
    SETTINGS — units, kept in this browser's localStorage
    ============================================================ */
-const PREF_KEY = "coffeelab-settings", PREF_DEF = { temp: "c", vol: "ml", energy: "kcal", chart: "radar" };
+const PREF_KEY = "coffeelab-settings", PREF_DEF = { temp: "c", vol: "ml", energy: "kcal" };
 const prefs = { ...PREF_DEF };
 try { Object.assign(prefs, JSON.parse(localStorage.getItem(PREF_KEY) || "{}")); } catch (e) {}
 const savePrefs = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(prefs)); } catch (e) {} };
@@ -980,13 +1226,14 @@ const BASES = ["espresso", "ristretto", "cold_brew"];
 const SYRUPS = ["chocolate", "vanilla_syrup", "caramel_syrup"];
 const has = (cup, ids) => ids.some(id => cup[id] > 0);
 const isIced = cup => has(cup, COLD);
-// typical serving temperature of each famous coffee
+// typical temperature of each famous coffee when it is handed over (fresh in the cup), not the temperature people prefer to drink at
 const SERVE = {
   espresso: [65, 70], doppio: [65, 70], ristretto: [65, 70], americano: [70, 75], long_black: [70, 75],
   macchiato: [60, 65], cortado: [60, 65], flat_white: [60, 65], cappuccino: [60, 65], latte: [60, 65],
   mocha: [60, 65], vienna: [55, 60], cubano: [65, 70], vanilla_latte: [60, 65], caramel_macc: [60, 65],
   oat_latte: [55, 60], almond_latte: [50, 55], soy_latte: [55, 60], pistachio_latte: [55, 60],
   affogato: [20, 30], iced_latte: [4, 8], iced_americano: [4, 8], cold_brew: [4, 8], irish: [65, 70],
+  piccolo: [60, 65], latte_macc: [60, 65], con_panna: [60, 65], marocchino: [60, 65], cortadito: [60, 65],
 };
 // how warm each ingredient is when it reaches the cup (ice counts colder: it melts)
 function cupTemp(id, iced) {
@@ -1017,12 +1264,14 @@ function serveTemp() {
   return { r: [mid], mid, est: true };
 }
 
-/* rough energy per 30 ml part, kcal (USDA FoodData Central and typical labels):
-   whole milk 61/100 ml, barista oat 59, unsweetened almond 13, soy 40, sugar 4/g (8 g per part),
-   chocolate syrup ~100 per 39 g, flavour syrups ~80 per 30 ml, 40% whiskey ~64 per 30 ml */
-const KCAL = { espresso: 1, ristretto: 1, cold_brew: 1, hot_water: 0, cold_water: 0, ice: 0, steamed_milk: 18, cold_milk: 18,
-  oat_milk: 18, almond_milk: 4, soy_milk: 12, pistachio_oat_milk: 18, sugar: 32, chocolate: 75, vanilla_syrup: 80, caramel_syrup: 80,
-  whisky: 64, milk_foam: 6, whipped_cream: 50, ice_cream: 35, cocoa: 4 };
+/* energy per 30 ml part, kcal — USDA FoodData Central, converted with USDA's own household measures:
+   espresso 9/100 g; whole milk 60–61/100 g; oat drink 48/100 g; unsweetened almond 15–19/100 g; unsweetened soy 38/100 g;
+   sugar 385–401/100 g (8 g per part); chocolate syrup 279/100 g (39 g per part); vanilla syrup 80 per 30 ml (label);
+   40% whiskey 231/100 g; whipped heavy cream 340/100 g at 120 g per cup; vanilla ice cream 207/100 g at 66 g per half cup;
+   cocoa dusting counted as 1 g of powder. Foam is taken as one third milk by volume; pistachio-oat and caramel syrup are estimates. */
+const KCAL = { espresso: 3, ristretto: 3, cold_brew: 1, hot_water: 0, cold_water: 0, ice: 0, steamed_milk: 19, cold_milk: 19,
+  oat_milk: 15, almond_milk: 5, soy_milk: 12, pistachio_oat_milk: 18, sugar: 32, chocolate: 110, vanilla_syrup: 80, caramel_syrup: 80,
+  whisky: 65, milk_foam: 6, whipped_cream: 52, ice_cream: 35, cocoa: 2 };
 const kcal = cup => Math.round(Object.entries(cup).reduce((s, [id, n]) => s + n * (KCAL[id] || 0), 0));
 
 /* ============================================================
@@ -1067,14 +1316,14 @@ function blendName(cup) {
    caffeine mg · sugars g · fat g · protein g · alcohol g
    ============================================================ */
 const NUTRI = {
-  espresso: [63, 0, 0.1, 0.0, 0], ristretto: [50, 0, 0.1, 0.0, 0], cold_brew: [15, 0, 0, 0.1, 0],
-  steamed_milk: [0, 1.4, 1.0, 1.0, 0], cold_milk: [0, 1.4, 1.0, 1.0, 0], oat_milk: [0, 1.0, 0.9, 0.3, 0],
-  almond_milk: [0, 0, 0.3, 0.1, 0], soy_milk: [0, 0.3, 0.5, 0.9, 0], pistachio_oat_milk: [0, 1.5, 0.9, 0.3, 0],
-  sugar: [0, 8, 0, 0, 0], chocolate: [2, 18, 0.3, 0.5, 0], vanilla_syrup: [0, 20, 0, 0, 0], caramel_syrup: [0, 20, 0, 0, 0],
-  whisky: [0, 0, 0, 0, 9.5], milk_foam: [0, 0.4, 0.3, 0.3, 0], whipped_cream: [0, 1, 4, 0.3, 0],
-  ice_cream: [0, 4, 1.9, 0.6, 0], cocoa: [1, 0, 0.1, 0.2, 0],
+  espresso: [63, 0, 0.1, 0.0, 0], ristretto: [50, 0, 0.1, 0.0, 0], cold_brew: [30, 0, 0, 0, 0],
+  steamed_milk: [0, 1.5, 1.0, 1.0, 0], cold_milk: [0, 1.5, 1.0, 1.0, 0], oat_milk: [0, 0.7, 0.9, 0.3, 0],
+  almond_milk: [0, 0, 0.3, 0.1, 0], soy_milk: [0, 0.2, 0.7, 1.1, 0], pistachio_oat_milk: [0, 1.5, 0.9, 0.3, 0],
+  sugar: [0, 8, 0, 0, 0], chocolate: [2, 20, 0.4, 0.8, 0], vanilla_syrup: [0, 20, 0, 0, 0], caramel_syrup: [0, 20, 0, 0, 0],
+  whisky: [0, 0, 0, 0, 9.5], milk_foam: [0, 0.5, 0.3, 0.3, 0], whipped_cream: [0, 0.4, 5.5, 0.4, 0],
+  ice_cream: [0, 3.5, 1.8, 0.6, 0], cocoa: [2, 0, 0.1, 0.2, 0],
 };
-const ADDED_SUGAR = ["sugar", "chocolate", "vanilla_syrup", "caramel_syrup"];
+const ADDED_SUGAR = ["sugar", "chocolate", "vanilla_syrup", "caramel_syrup", "ice_cream"];   // free sugars (WHO): milk's own lactose is not counted
 function nutrition(cup) {
   const sum = k => Object.entries(cup).reduce((s, [id, n]) => s + n * ((NUTRI[id] || [])[k] || 0), 0);
   const added = ADDED_SUGAR.reduce((s, id) => s + (cup[id] || 0) * NUTRI[id][1], 0);
@@ -1082,16 +1331,21 @@ function nutrition(cup) {
 }
 function nutriWarnings(cup) {
   const has1 = id => (cup[id] || 0) > 0, W = [], f = nutrition(cup);
-  const dairy = ["steamed_milk", "cold_milk", "milk_foam", "whipped_cream", "ice_cream"].filter(has1);
-  if (dairy.length) W.push(["Contains milk", "Dairy: not for milk allergy; contains lactose"]);
+  // foam on a plant-milk drink is made from that plant milk, so it only counts as dairy beside dairy milk or on its own
+  const plantOnly = ["oat_milk", "almond_milk", "soy_milk", "pistachio_oat_milk"].some(has1) && !has1("steamed_milk") && !has1("cold_milk");
+  const dairy = ["steamed_milk", "cold_milk", "whipped_cream", "ice_cream", ...(plantOnly ? [] : ["milk_foam"])].filter(has1);
+  if (dairy.length) W.push(["Contains milk", "Milk is a major allergen and contains lactose; not for milk allergy"]);
   const nuts = [["almond_milk", "almond"], ["pistachio_oat_milk", "pistachio"]].filter(([id]) => has1(id)).map(x => x[1]);
-  if (nuts.length) W.push([`Tree nuts (${nuts.join(", ")})`, "Not for tree-nut allergy"]);
-  if (has1("soy_milk")) W.push(["Contains soy", "Not for soy allergy"]);
-  if (has1("oat_milk") || has1("pistachio_oat_milk")) W.push(["Oats: may contain gluten", "Oat drinks can carry gluten unless labelled gluten-free"]);
-  if (has1("ice_cream")) W.push(["Ice cream may contain egg", "Custard-style ice cream uses egg; check the label"]);
-  if (f.alcohol) W.push([`Alcohol ≈ ${f.alcohol} g`, "Not for children, pregnancy or before driving"]);
-  if (f.caffeine >= 200) W.push([`High caffeine ≈ ${f.caffeine} mg`, "Above EFSA's 200 mg single-dose guide for adults, also its daily limit in pregnancy"]);
-  if (f.added > 25) W.push([`Added sugar ≈ ${f.added} g`, "Over half the WHO guide of about 50 g free sugar a day (ideally under 25 g)"]);
+  if (nuts.length) W.push([`Tree nuts (${nuts.join(", ")})`, "Almond and pistachio are tree nuts; not for tree-nut allergy"]);
+  if (has1("soy_milk")) W.push(["Contains soy", "Soy is a major allergen; not for soy allergy"]);
+  if (has1("oat_milk") || has1("pistachio_oat_milk")) W.push(["Oats: gluten cereal", "Oats are listed as a gluten-containing cereal in EU law and are often contaminated with wheat, barley or rye. Choose oat drinks labelled gluten-free, which most but not all people with coeliac disease tolerate"]);
+  if (has1("ice_cream")) W.push(["May contain egg", "Custard-style ice cream uses egg, and recipes vary; check the label"]);
+  if (["chocolate", "vanilla_syrup", "caramel_syrup", "cocoa"].some(has1)) W.push(["Check product labels", "Chocolate, cocoa and flavoured syrups vary by brand and can contain or carry traces of milk, soy or nuts"]);
+  if (f.alcohol) W.push([`Alcohol ≈ ${f.alcohol} g`, "Not for children, pregnancy or before driving; no amount of alcohol is risk-free (WHO)"]);
+  if (f.caffeine >= 400) W.push([`Very high caffeine ≈ ${f.caffeine} mg`, "At or above the 400 mg a day that EFSA considers of no safety concern for healthy adults, in one cup"]);
+  else if (f.caffeine > 200) W.push([`High caffeine ≈ ${f.caffeine} mg`, "More than the 200 mg single dose EFSA considers of no safety concern for healthy adults; in pregnancy and breastfeeding its figure is 200 mg a day from all sources. Café shots often contain more than this estimate"]);
+  if (Math.max(...serveTemp().r) > 65) W.push(["Very hot when served", "Above 65 °C fresh from the machine. IARC classes drinking very hot beverages as probably carcinogenic, on limited evidence mostly from tea and maté; coffee itself is not classified. Most people prefer coffee nearer 60 °C, so let it cool a minute or two"]);
+  if (f.added > 25) W.push([`High added sugar ≈ ${f.added} g`, "Over 25 g. WHO recommends keeping free sugars under 10% of daily energy (about 50 g on a 2,000 kcal diet) and suggests under 5% (about 25 g) for extra benefit"]);
   return W;
 }
 
@@ -1186,8 +1440,9 @@ function fitPages(root, pager, key) {
   ui[key] = Math.min(ui[key], pages - 1);
   items.forEach((t, i) => t.classList.toggle("off", Math.floor(i / per) !== ui[key]));
   if (root.dataset.stretch) {        // grow rows to fill the box, up to a cap
+    const cap = +((matchMedia("(max-width: 899px)").matches && root.dataset.stretchSm) || root.dataset.stretch);
     const used = pages > 1 ? rows : Math.ceil(items.length / cols);
-    root.style.gridAutoRows = Math.floor(Math.min(+root.dataset.stretch, (root.clientHeight - gap * (used - 1)) / used)) + "px";
+    root.style.gridAutoRows = Math.floor(Math.min(cap, (root.clientHeight - gap * (used - 1)) / used)) + "px";
   }
   if (pages > 1) pager.innerHTML = Array.from({ length: pages }, (_, i) =>
     `<button class="${i === ui[key] ? "on" : ""}" data-page="${i}" aria-label="Page ${i + 1}"></button>`).join("");
@@ -1248,6 +1503,7 @@ function sizeCup() {
   w.classList.toggle("glass", c.glass);
   w.closest(".scene").classList.toggle("glassy", c.glass);
   $("cupname").textContent = ml ? `${c.name} · ${fmtVol(c.ml)}` : "";
+  ui.cupSize = c;
   return c;
 }
 function renderLiquid() {
@@ -1256,7 +1512,7 @@ function renderLiquid() {
   liquid.innerHTML = "";
   const entries = Object.entries(state.cup).filter(([, n]) => n > 0);
   const total = entries.reduce((s, [, n]) => s + n, 0);
-  if (total === 0) { liquid.style.height = "0"; $("steam").style.opacity = "0"; return; }
+  if (total === 0) { liquid.style.height = "0"; $("steam").style.opacity = "0"; drawCallouts(); return; }
   byDensity(entries);
   liquid.style.height = (Math.min(total * 30 / sizeCup().ml, 1) * 100) + "%";
   for (const [id, parts] of entries) {
@@ -1270,13 +1526,14 @@ function renderLiquid() {
   const hasHot = ["espresso","ristretto","steamed_milk","hot_water","whisky"].some(k => state.cup[k]);
   const hasCold = ["ice","cold_milk","cold_water","cold_brew"].some(k => state.cup[k]);
   $("steam").style.opacity = (hasHot && !hasCold) ? ".5" : "0";
+  drawCallouts();
 }
 
 function renderCupInfo() {
   const match = findMatch(), total = totalParts(), v = $("verdict"), note = $("note");
   if (match) {
     v.className = "verdict";
-    v.innerHTML = `<span class="lbl">You made</span><span class="nm">${match.name}<button class="info" id="infoBtn" aria-expanded="${ui.noteOpen}" aria-label="About ${match.name}">i</button></span>`;
+    v.innerHTML = `<span class="lbl">You made</span><span class="nm">${match.name}<button class="info" id="infoBtn" aria-expanded="${ui.noteOpen}" aria-label="About ${match.name}">i</button></span>${tasteChips(state.cup)}`;
     note.innerHTML = `<b>${match.family}</b>${match.notes}`;
   } else if (total === 0) {
     v.className = "verdict idle";
@@ -1284,7 +1541,7 @@ function renderCupInfo() {
   } else {
     const b = blendName(state.cup);
     v.className = "verdict";
-    v.innerHTML = `<span class="lbl">Your blend</span><span class="nm blend${b.name.length > 52 ? " xlong" : b.name.length > 30 ? " long" : ""}">${b.name}<button class="info" id="infoBtn" aria-expanded="${ui.noteOpen}" aria-label="How this name is built">i</button></span>`;
+    v.innerHTML = `<span class="lbl">Your blend</span><span class="nm blend${b.name.length > 52 ? " xlong" : b.name.length > 30 ? " long" : ""}">${b.name}<button class="info" id="infoBtn" aria-expanded="${ui.noteOpen}" aria-label="How this name is built">i</button></span>${tasteChips(state.cup)}`;
     note.innerHTML = `<b>Named by formula</b><div class="slots">${b.slots.map(s => `<span class="slot"><strong>${s.word}</strong>${s.why}</span>`).join("")}</div>`;
   }
   note.hidden = !(total && ui.noteOpen);
@@ -1296,7 +1553,7 @@ function renderCupInfo() {
     { const p = prepTemp(id, state.cup), c = clash(id, state.cup);
       return `<div class="vrow"><span class="sw" style="background:${INGREDIENTS[id].color}"></span><span class="nm">${INGREDIENTS[id].name}${c ? `<span class="flag" title="${c}">⚠</span>` : ""}</span><span class="ml">≈ ${fmtVol(n * 30)}</span><span class="tmp ${p ? tCls((p[0] + (p[1] ?? p[0])) / 2) : ""}">${p ? tFmt(p) : ""}</span></div>`; }).join("")
     + (entries.length ? (() => { const s = serveTemp();
-        return `<div class="vrow total"><span></span><span class="nm" title="Estimated energy">${tWord(s.mid)} · ≈ ${fmtE(kcal(state.cup))}</span><span class="ml">≈ ${fmtVol(totalParts() * 30)}</span><span class="tmp ${tCls(s.mid)}" title="${s.est ? "Estimated from the ingredients" : "Typical serving temperature"}">${s.est ? "≈ " : ""}${tFmt(s.r)}</span></div>`; })() : "");
+        return `<div class="vrow total"><span></span><span class="nm" title="Estimated energy">${tWord(s.mid)} · ≈ ${fmtE(kcal(state.cup))}</span><span class="ml">≈ ${fmtVol(totalParts() * 30)}</span><span class="tmp ${tCls(s.mid)}" title="${s.est ? "Estimated from the ingredients" : "Typical temperature when served, fresh in the cup"}">${s.est ? "≈ " : ""}${tFmt(s.r)}</span></div>`; })() : "");
 
   // brew guide
   const steps = total ? brewSteps() : [];
@@ -1310,12 +1567,20 @@ function renderCupInfo() {
   else { const f = nutrition(state.cup), w = nutriWarnings(state.cup);
     $("nutri").innerHTML = `<div class="facts">
         <div class="fact"><b>${fmtE(f.kcal)}</b><span>energy</span></div>
-        <div class="fact${f.caffeine >= 200 ? " hi" : ""}"><b>${f.caffeine} mg</b><span>caffeine</span></div>
+        <div class="fact${f.caffeine > 200 ? " hi" : ""}"><b>${f.caffeine} mg</b><span>caffeine</span></div>
         <div class="fact${f.added > 25 ? " hi" : ""}"><b>${f.sugars} g</b><span>sugars</span></div>
         <div class="fact"><b>${f.fat} g</b><span>fat</span></div>
         <div class="fact"><b>${f.protein} g</b><span>protein</span></div></div>
-      <div class="warns">${w.length ? w.map(([t, d]) => `<span class="warn" title="${d}"><i>⚠</i>${t}</span>`).join("") : `<span class="warn ok" title="None of the common allergens or cautions tracked here (milk, tree nuts, soy, gluten, egg, alcohol, high caffeine, high added sugar)"><i>✓</i>No common allergens</span>`}</div>
-      <div class="nutri-foot"><span>Estimates per cup · not medical advice</span><button class="info" title="Per-30 ml values from USDA FoodData Central and typical product labels; caffeine guide from EFSA (2015), sugar guide from WHO (2015). Recipes and brands vary: check labels if you have an allergy or condition." aria-label="About these numbers">i</button></div>`; }
+      <div class="warns">${w.length ? w.map(([t, d]) => `<span class="warn" title="${d}"><i>⚠</i>${t}</span>`).join("") : `<span class="warn ok" title="Based on generic ingredients only; real products vary and may carry traces, so check labels"><i>✓</i>No allergens flagged</span>`}</div>
+      <div class="nutri-foot"><span>Generic-ingredient estimates · check labels · not medical advice</span><button class="info" title="Per-30 ml values from USDA FoodData Central and product labels. Caffeine: 63 mg per espresso shot (USDA); café shots vary several-fold. Guides: EFSA 2015 (caffeine), WHO 2015 (free sugars). Sources are listed in the Knowledge tab." aria-label="About these numbers">i</button></div>`; }
+
+  // narrow screens: the cup's three numbers, each opening its detail sheet
+  if (!total) { $("cupchips").innerHTML = ""; if (ui.sheet) setSheet(false); }
+  else { const s = serveTemp();
+    $("cupchips").innerHTML = `<button type="button" data-cv="ings"><b>${fmtVol(total * 30)}</b><span>Recipe</span></button>
+      <button type="button" data-cv="brew"><b class="tmp ${tCls(s.mid)}">${tFmt(s.r)}</b><span>Brew</span></button>
+      <button type="button" data-cv="nutri"><b>${fmtE(kcal(state.cup))}</b><span>Nutrition</span></button>`;
+    syncChips(); }
 
   // in progress: tap a near drink to pour it
   $("near").innerHTML = (!match && total) ? closestDrinks(3).map(({ c, dist }) =>
@@ -1355,20 +1620,77 @@ function fitCupView() {
 }
 new ResizeObserver(() => fitCupView()).observe(document.querySelector(".cup-views"));
 
-/* narrow screens: the cup scales to ~40% of the card's width */
-const narrowMQ = matchMedia("(max-width: 899px)");
+/* narrow screens: the cup is the hero. It scales to the stage, its layers are labelled, and details open as a sheet */
+const narrowMQ = matchMedia("(max-width: 899px)"), shortMQ = matchMedia("(max-height: 480px)");
+const stageCompact = () => ui.phase === "taste" && !shortMQ.matches;
 function sizeCupColumn() {
-  const cs = document.querySelector(".cupside");
-  if (!narrowMQ.matches) { cs.style.removeProperty("--cz"); cs.style.removeProperty("--cupcol"); return; }
-  const z = Math.max(.42, Math.min(.85, cs.clientWidth * .4 / 260));
-  cs.style.setProperty("--cz", z.toFixed(3)); cs.style.setProperty("--cupcol", Math.round(260 * z) + "px");
+  const cs = document.querySelector(".cupside"), box = $("stagebox");
+  if (!narrowMQ.matches) { cs.style.removeProperty("--cz"); $("callouts").innerHTML = ""; if (ui.sheet) setSheet(false); return; }
+  const W = box.clientWidth, H = box.clientHeight; if (!W || !H) return;
+  const z = Math.max(.3, Math.min(1.15, H / 300, stageCompact() ? W / 240 : (W - 210) / 232));
+  ui.cz = z; cs.style.setProperty("--cz", z.toFixed(3));
+  drawCallouts(); placeSheet();
 }
-new ResizeObserver(sizeCupColumn).observe(document.querySelector(".cupside"));
+/* one label per layer, left of the cup, joined to its layer by a hairline (positions worked out from the cup's geometry) */
+function drawCallouts() {
+  const root = $("callouts"), box = $("stagebox"), c = ui.cupSize, z = ui.cz;
+  if (!root) return;
+  const entries = byDensity(Object.entries(state.cup).filter(([, n]) => n > 0));
+  const total = entries.reduce((s, [, n]) => s + n, 0);
+  if (!narrowMQ.matches || !c || !z || !total || stageCompact()) { root.innerHTML = ""; return; }
+  const W = box.clientWidth, H = box.clientHeight;
+  const cupL = W / 2 - c.w * z / 2, base = H / 2 + 150 * z - 14 * z, liq = Math.min(total * 30 / c.ml, 1) * c.h * z;
+  let cum = 0;
+  const rows = entries.map(([id, n]) => { const y = base - liq * (cum + n / total / 2); cum += n / total; return { id, y, ly: y }; }).reverse();   // top first
+  // labels first (they may wrap to two lines), then space them by their real heights
+  const edge = cupL - 14;
+  root.innerHTML = `<svg></svg>` + rows.map(r => `<div class="co" style="right:${(W - edge).toFixed(1)}px;max-width:${Math.max(40, edge - 2).toFixed(0)}px">${INGREDIENTS[r.id].name}</div>`).join("");
+  const els = [...root.querySelectorAll(".co")], hs = els.map(e => e.offsetHeight), pad = 5;
+  rows.forEach((r, i) => { r.ly = Math.max(r.ly, i ? rows[i - 1].ly + (hs[i - 1] + hs[i]) / 2 + pad : hs[0] / 2 + 2); });
+  for (let i = rows.length - 1; i >= 0; i--) rows[i].ly = Math.min(rows[i].ly, i === rows.length - 1 ? H - hs[i] / 2 - 2 : rows[i + 1].ly - (hs[i + 1] + hs[i]) / 2 - pad);
+  els.forEach((e, i) => { e.style.top = rows[i].ly.toFixed(1) + "px"; });
+  root.querySelector("svg").innerHTML = rows.map(r => `<line x1="${(cupL - 3).toFixed(1)}" y1="${r.y.toFixed(1)}" x2="${(edge + 3).toFixed(1)}" y2="${r.ly.toFixed(1)}"/><circle cx="${(cupL - 3).toFixed(1)}" cy="${r.y.toFixed(1)}" r="1.6"/>`).join("");
+}
+/* the sheet sits exactly over the phase tray */
+function placeSheet() {
+  const sh = $("sheet"), cs = document.querySelector(".cupside"), tray = document.querySelector(".main > .card:not(.cupside)");
+  if (!narrowMQ.matches || !tray.offsetParent) return;
+  const a = cs.getBoundingClientRect(), b = tray.getBoundingClientRect();
+  sh.style.setProperty("--sx", (b.left - a.left - cs.clientLeft) + "px"); sh.style.setProperty("--sy", (b.top - a.top - cs.clientTop) + "px");
+  sh.style.setProperty("--sw", b.width + "px"); sh.style.setProperty("--sh", b.height + "px");
+}
+function syncChips() {
+  document.querySelectorAll("#cupchips [data-cv]").forEach(b => b.setAttribute("aria-pressed", String(!!ui.sheet && b.dataset.cv === ui.cupView)));
+}
+function setSheet(open, v) {
+  ui.sheet = open; document.body.classList.toggle("sheet-open", open);
+  if (open) { placeSheet(); setCupView(v || ui.cupView || "ings"); }
+  syncChips();
+}
+$("cupchips").onclick = e => { const b = e.target.closest("[data-cv]"); if (!b) return;
+  if (ui.sheet && ui.cupView === b.dataset.cv) setSheet(false); else setSheet(true, b.dataset.cv); };
+$("sheetClose").onclick = () => setSheet(false);
+new ResizeObserver(sizeCupColumn).observe($("stagebox"));
+new ResizeObserver(placeSheet).observe(document.querySelector(".main > .card:not(.cupside)"));
+narrowMQ.addEventListener("change", sizeCupColumn); shortMQ.addEventListener("change", sizeCupColumn);
+
+/* touch: swipe sideways to turn pages (Learn) or move through pages and steps (Make) */
+function onSwipe(el, fn) {
+  let x0 = null, y0 = 0;
+  el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  el.addEventListener("touchend", e => { if (x0 == null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) fn(dx < 0 ? 1 : -1); }, { passive: true });
+}
+onSwipe($("drinks"), d => turnPage(d));
+onSwipe($("ings"), d => { const pages = $("ingPager").children.length || 1, p = ui.ingPage + d;
+  if (p >= 0 && p < pages) turnIngPage(d); else goStep(d); });
 
 function setCupView(v) {
   ui.cupView = v;
   document.querySelectorAll(".cup-tabs [data-cv]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.cv === v)));
   document.querySelectorAll(".cup-views .cv").forEach(el => el.classList.toggle("on", el.dataset.cv === v));
+  syncChips();
   fitCupView();
 }
 document.querySelector(".cup-tabs").onclick = e => { const b = e.target.closest("[data-cv]"); if (b) setCupView(b.dataset.cv); };
@@ -1469,18 +1791,16 @@ const insideTarget = () => { const tg = target();
     .filter(x => x.p.every((v, i) => v <= tg[i] + 1e-9))
     .sort((a, b) => a.p.reduce((s, v, i) => s + tg[i] - v, 0) - b.p.reduce((s, v, i) => s + tg[i] - v, 0)); };
 
+/* the cup's taste in words: its two strongest axes */
+function tasteWords(cup) {
+  const v = profile(cup); if (!v) return "";
+  const top = AXES.map((a, i) => [a.word, v[i]]).filter(x => x[1] >= 1.2).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+  return top.length ? top.join(" & ").replace(/^./, c => c.toUpperCase()) : "Light & clean";
+}
+const tasteChips = cup => `<span class="tdesc">${tasteWords(cup)}</span><span class="notes-row">${tasteNotes(cup).map(n =>
+  `<span class="tnote"><span class="sw" style="background:${INGREDIENTS[n.id].color}"></span>${n.t}</span>`).join("")}</span>`;
 function renderTaste() {
   const cup = state.cup, v = profile(cup);
-  // answer first: the two strongest axes in words
-  const sum = $("tasteSum");
-  if (!v) { sum.className = "taste-sum idle"; sum.textContent = "Empty cup"; }
-  else {
-    const top = AXES.map((a, i) => [a.word, v[i]]).filter(x => x[1] >= 1.2).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
-    sum.className = "taste-sum";
-    sum.textContent = top.length ? top.join(" & ").replace(/^./, c => c.toUpperCase()) : "Light & clean";
-  }
-  $("tasteNotes").innerHTML = v ? tasteNotes(cup).map(n =>
-    `<span class="tnote"><span class="sw" style="background:${INGREDIENTS[n.id].color}"></span>${n.t}</span>`).join("") : "";
   drawRadar();
   renderMatches();
 }
@@ -1503,33 +1823,11 @@ function drawRadar() {
        + `<circle class="handle" data-h="${i}" cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7.5" tabindex="0" role="slider" aria-label="${AXES[i].name} limit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${x}"/>`; });
   $("radar").innerHTML = s;
   if (ui.focusH != null) $("radar").querySelector(`.handle[data-h="${ui.focusH}"]`)?.focus();
-
-  // the same numbers as bars; tick = your target
-  $("axes").innerHTML = AXES.map((a, i) =>
-    `<div class="axrow"><span>${a.name}</span><span class="bar" data-bar="${i}"><i style="width:${v ? v[i] / 5 * 100 : 0}%"></i><u style="left:calc(${tg[i] / 5 * 100}% - 2px)" tabindex="0" role="slider" aria-label="${a.name} limit" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${tg[i]}" data-u="${i}"></u></span><span class="v">${v ? v[i].toFixed(1) : "–"}</span></div>`).join("")
-;
 }
-function setChart(c) {
-  prefs.chart = c; savePrefs();
-  document.querySelectorAll(".chart-tabs [data-chart]").forEach(b => { b.setAttribute("aria-pressed", String(b.dataset.chart === c)); b.setAttribute("aria-selected", String(b.dataset.chart === c)); });
-  document.querySelectorAll(".chart-area > [data-pane]").forEach(el => el.classList.toggle("on", el.dataset.pane === c));
-}
-document.querySelector(".chart-tabs").onclick = e => { const b = e.target.closest("[data-chart]"); if (b) setChart(b.dataset.chart); };
-setTimeout(() => setChart(prefs.chart || "radar"));
-// bars: drag a limit tick (or click anywhere on a bar), keys on a focused tick
-function barValue(e, bar) { const r = bar.getBoundingClientRect(); return (e.clientX - r.left) / r.width * 5; }
-$("axes").addEventListener("pointerdown", e => { const bar = e.target.closest("[data-bar]"); if (!bar) return;
-  ui.barDrag = +bar.dataset.bar; $("axes").setPointerCapture(e.pointerId); /* the container survives re-renders */ setTarget(ui.barDrag, barValue(e, bar)); e.preventDefault(); });
-$("axes").addEventListener("pointermove", e => { if (ui.barDrag == null) return;
-  setTarget(ui.barDrag, barValue(e, $("axes").querySelector(`[data-bar="${ui.barDrag}"]`))); });
-const endBar = () => { if (ui.barDrag != null) { const i = ui.barDrag; ui.barDrag = null; $("axes").querySelector(`[data-u="${i}"]`)?.focus({ preventScroll: true }); } };
-$("axes").addEventListener("pointerup", endBar); $("axes").addEventListener("pointercancel", endBar);
-$("axes").addEventListener("keydown", e => { const u = e.target.closest("[data-u]"); if (!u) return;
-  const d = { ArrowUp: .5, ArrowRight: .5, ArrowDown: -.5, ArrowLeft: -.5 }[e.key]; if (!d) return;
-  e.preventDefault(); e.stopPropagation(); const i = +u.dataset.u; setTarget(i, target()[i] + d); $("axes").querySelector(`[data-u="${i}"]`)?.focus(); });
-
 function renderMatches() {
   const list = insideTarget(), cur = findMatch();
+  // never show an empty cup beside a list of fitting coffees: pour the best fit (the profile stays as it is)
+  if (ui.phase === "taste" && !totalParts() && list.length) { ui.targetTouched = true; state.cup = { ...list[0].c.recipe }; ui.noteOpen = false; render(); return; }
   $("matches").innerHTML = list.length ? list.map(({ c }) =>
     `<button class="tile${cur && cur.id === c.id ? " on" : ""}" data-id="${c.id}" title="${c.name}">${glass(c.recipe)}<span class="nm">${c.name}</span></button>`).join("")
     : `<div class="mnone">No coffee fits inside. Drag a dot outward.</div>`;
@@ -1587,7 +1885,7 @@ $("settings").addEventListener("click", e => {
   const b = e.target.closest(".seg button"); if (!b) return;
   prefs[b.closest(".seg").dataset.key] = b.dataset.v; savePrefs(); syncSettings(); render();
 });
-$("setReset").onclick = () => { Object.assign(prefs, PREF_DEF); delete prefs.target; ui.targetTouched = false; try { localStorage.removeItem(PREF_KEY); } catch (e) {} syncSettings(); setChart(prefs.chart); render(); };
+$("setReset").onclick = () => { Object.assign(prefs, PREF_DEF); delete prefs.target; ui.targetTouched = false; try { localStorage.removeItem(PREF_KEY); } catch (e) {} syncSettings(); render(); };
 function toggleSettings(open) {
   $("settings").hidden = !open; document.body.classList.toggle("on-settings", open);
   $("settingsBtn").setAttribute("aria-expanded", String(open));
@@ -1609,6 +1907,10 @@ function setPhase(p) {
   document.querySelectorAll(".phases [data-phase]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.phase === p)));
   document.querySelectorAll(".phase").forEach(el => el.classList.toggle("on", el.dataset.phase === p));
   document.body.classList.toggle("on-taste", p === "taste");
+  document.body.classList.toggle("on-know", p === "know"); $("know").hidden = p !== "know";
+  if (p === "know") { if (ui.sheet) setSheet(false); renderKnow(); return; }
+  if (ui.sheet) setSheet(false);
+  sizeCupColumn();
   if (p === "pick") paginate(); else if (p === "build") renderBuild(); else renderTaste();
 }
 document.querySelector(".phases").onclick = e => { const b = e.target.closest("[data-phase]"); if (b) { toggleSettings(false); setPhase(b.dataset.phase); } };
@@ -1625,8 +1927,34 @@ function render() {
 
 $("clearBtn").onclick = () => { state.cup = {}; ui.noteOpen = false; render(); };
 
+/* ============================================================
+   KNOWLEDGE — fact cards per topic, each tied to numbered references
+   ============================================================ */
+const refNo = id => REFS.findIndex(r => r.id === id) + 1;
+const K_TOPICS = [...new Set(KNOW.map(k => k.topic)), "References"];
+function renderKnow() {
+  ui.kTopic = ui.kTopic || K_TOPICS[0];
+  $("kTopics").innerHTML = K_TOPICS.map(t => `<button class="pill${t === ui.kTopic ? " on" : ""}" role="tab" aria-selected="${t === ui.kTopic}" data-kt="${t}">${t}</button>`).join("");
+  const refs = ui.kTopic === "References";
+  $("kFacts").hidden = refs; $("kRefs").hidden = !refs;
+  if (refs) $("kRefs").innerHTML = REFS.map((r, i) => `<a class="kref" href="${r.url}" target="_blank" rel="noopener" title="${r.cite.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}"><b>${i + 1}.</b><span>${r.cite}</span></a>`).join("");
+  else $("kFacts").innerHTML = KNOW.filter(k => k.topic === ui.kTopic).map(k =>
+    `<div class="kfact"><div class="kh"><h3>${k.title}</h3>${k.value ? `<span class="kv">${k.value}</span>` : ""}</div><p>${k.text}</p>
+      <div class="cites">${k.fix ? `<span class="fixed">${k.fix}</span>` : ""}${(k.refs || []).filter(refNo).map(id => { const r = REFS[refNo(id) - 1]; return `<a class="cite" href="${r.url}" target="_blank" rel="noopener" title="${r.cite.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;")}">${refNo(id)}</a>`; }).join("")}</div></div>`).join("");
+  fitKnow();
+}
+const fitKnow = () => fitPages(ui.kTopic === "References" ? $("kRefs") : $("kFacts"), $("kPager"), "kPage");
+$("kTopics").onclick = e => { const b = e.target.closest("[data-kt]"); if (b) { ui.kTopic = b.dataset.kt; ui.kPage = 0; renderKnow(); } };
+$("kPager").onclick = e => { const b = e.target.closest("[data-page]"); if (b) { ui.kPage = +b.dataset.page; fitKnow(); } };
+function turnKnow(d) { const p = (ui.kPage || 0) + d; if (p < 0 || p >= ($("kPager").children.length || 1)) return; ui.kPage = p; fitKnow(); }
+function stepKnowTopic(d) { const i = K_TOPICS.indexOf(ui.kTopic) + d; if (i < 0 || i >= K_TOPICS.length) return; ui.kTopic = K_TOPICS[i]; ui.kPage = 0; renderKnow(); }
+new ResizeObserver(() => { if (ui.phase === "know") fitKnow(); }).observe($("kFacts"));
+new ResizeObserver(() => { if (ui.phase === "know") fitKnow(); }).observe($("kRefs"));
+narrowMQ.addEventListener("change", () => { if (narrowMQ.matches && ui.phase === "know") setPhase("pick"); });   // Knowledge is a wide-screen view
+
 /* App-bar CTA: pour a random famous coffee (never the one already in the cup) */
 $("randomBtn").onclick = () => {
+  if (ui.phase === "know") setPhase("pick");
   const current = findMatch();
   const pool = COFFEES.filter(c => !current || c.id !== current.id);
   const pick = pool[Math.floor(Math.random() * pool.length)];
@@ -1646,7 +1974,10 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); openSearch(); return; }
   if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
   if (e.key === "Escape" && !$("settings").hidden) { toggleSettings(false); return; }
+  if (e.key === "Escape" && ui.sheet) { setSheet(false); return; }
   if (e.key === "Escape" && ui.noteOpen) { ui.noteOpen = false; renderCupInfo(); return; }
+  if (ui.phase === "know") { const k = { ArrowDown: () => turnKnow(1), PageDown: () => turnKnow(1), ArrowUp: () => turnKnow(-1), PageUp: () => turnKnow(-1), ArrowRight: () => stepKnowTopic(1), ArrowLeft: () => stepKnowTopic(-1) }[e.key];
+    if (k) { e.preventDefault(); k(); } return; }
   if (ui.phase === "pick" && (e.key === "ArrowDown" || e.key === "PageDown")) { e.preventDefault(); turnPage(1); }
   else if (ui.phase === "pick" && (e.key === "ArrowUp" || e.key === "PageUp")) { e.preventDefault(); turnPage(-1); }
   else if (ui.phase === "build" && (e.key === "ArrowDown" || e.key === "PageDown")) { e.preventDefault(); turnIngPage(1); }
