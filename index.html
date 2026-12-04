@@ -719,6 +719,32 @@
     .notes-row, .legend { display: none; }
     .mtiles { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 40px; }
   }
+
+  /* ---------- edge tab bars: each chip group is one strip joined to its card's top or bottom edge ---------- */
+  .phase { --et: 16px; --ex: 18px; }
+  .cupside { --eb: 14px; --ex: 18px; }
+  .know-card { --et: 18px; --ex: 22px; }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar { flex: none; align-self: stretch; display: flex; flex-wrap: nowrap; gap: 0;
+    padding: 0; background: var(--panel-2); box-shadow: none; overflow-x: auto; scrollbar-width: none;
+    border-radius: 15px 15px 0 0; margin: calc(-1 * var(--et)) calc(-1 * var(--ex)) 0; -webkit-mask-image: none; mask-image: none; }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar::-webkit-scrollbar { display: none; }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar.bottom { border-radius: 0 0 15px 15px; margin: 0 calc(-1 * var(--ex)) calc(-1 * var(--eb)); }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar > button { all: unset; box-sizing: border-box; flex: 1 0 auto; height: 44px; padding: 0 14px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; line-height: 1; color: var(--muted);
+    white-space: nowrap; cursor: pointer; transition: background-color .15s, color .15s; }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar > button:hover { color: var(--text); background: color-mix(in srgb, var(--accent) 7%, transparent); }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar > button:is(.on, [aria-selected="true"]) { color: var(--accent); font-weight: 600; background: color-mix(in srgb, var(--accent) 18%, transparent); }
+  :is(#families, #steps, #kTopics, #cupTabs).edgebar > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  @media (max-width: 899px) {
+    .phase { --et: 12px; --ex: 12px; }
+    :is(#families, #steps, #kTopics, #cupTabs).edgebar > button { height: 40px; padding: 0 12px; font-size: 13px; }
+    #steps.edgebar > button { padding: 0 8px; }
+    #families.edgebar { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent); }
+    /* the detail sheet: tabs on its top edge, the close button sitting on the bar */
+    .sheet { --et: 12px; --ex: 12px; }
+    .sheet #cupTabs.edgebar.bottom { border-radius: 15px 15px 0 0; margin: calc(-1 * var(--et)) calc(-1 * var(--ex)) 0; padding-right: 44px; }
+    .sheet .sheet-close { top: 4px; right: 4px; }
+  }
 </style>
 </head>
 <body>
@@ -771,7 +797,7 @@
       <div class="cv" data-cv="brew"><div class="brew" id="brew"></div></div>
       <div class="cv" data-cv="nutri"><div class="nutri" id="nutri"></div></div>
     </div>
-    <div class="cup-tabs" role="tablist" aria-label="Cup details">
+    <div class="cup-tabs edgebar bottom" id="cupTabs" role="tablist" aria-label="Cup details">
       <button role="tab" data-cv="ings" aria-selected="true"><span class="lg">Ingredients</span><span class="sm">Recipe</span></button>
       <button role="tab" data-cv="brew" aria-selected="false"><span class="lg">Brew guide</span><span class="sm">Brew</span></button>
       <button role="tab" data-cv="nutri" aria-selected="false">Nutrition</button>
@@ -783,7 +809,7 @@
   <!-- the current phase -->
   <section class="card">
     <div class="phase on" data-phase="pick">
-      <div class="pills" id="families"></div>
+      <div class="pills edgebar" id="families"></div>
       <div class="tiles" id="drinks" data-stretch="74" data-stretch-sm="112"></div>
       <div class="pager" id="pager"></div>
     </div>
@@ -811,7 +837,7 @@
       </div>
     </div>
     <div class="phase" data-phase="build">
-      <div class="pills steps" id="steps"></div>
+      <div class="pills steps edgebar" id="steps"></div>
       <div class="ings" id="ings" data-stretch="64" data-stretch-sm="84"></div>
       <div class="pager" id="ingPager"></div>
       <div class="stepnav">
@@ -825,10 +851,7 @@
 <!-- Knowledge: what the app's numbers rest on, with references (wide screens only) -->
 <section class="know-view" id="know" aria-label="Knowledge" hidden>
   <div class="card know-card">
-    <div class="know-head">
-      <h2>Knowledge</h2>
-      <div class="pills" id="kTopics" role="tablist" aria-label="Topic"></div>
-    </div>
+    <div class="pills edgebar" id="kTopics" role="tablist" aria-label="Topic"></div>
     <div class="kfacts" id="kFacts" data-stretch="240"></div>
     <div class="krefs" id="kRefs" data-stretch="84" hidden></div>
     <div class="pager" id="kPager"></div>
@@ -1674,17 +1697,38 @@ new ResizeObserver(sizeCupColumn).observe($("stagebox"));
 new ResizeObserver(placeSheet).observe(document.querySelector(".main > .card:not(.cupside)"));
 narrowMQ.addEventListener("change", sizeCupColumn); shortMQ.addEventListener("change", sizeCupColumn);
 
-/* touch: swipe sideways to turn pages (Learn) or move through pages and steps (Make) */
-function onSwipe(el, fn) {
+/* touch: swipe sideways to turn pages (Learn) or move through pages and steps (Make); fy, if given, takes up/down swipes */
+function onSwipe(el, fn, fy) {
   let x0 = null, y0 = 0;
   el.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
   el.addEventListener("touchend", e => { if (x0 == null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) fn(dx < 0 ? 1 : -1); }, { passive: true });
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) fn(dx < 0 ? 1 : -1);
+    else if (fy && Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.5) fy(dy < 0 ? 1 : -1); }, { passive: true });
+}
+/* trackpad and mouse wheel: one swipe = one step, whatever its momentum.
+   Events less than 250 ms apart belong to the same gesture; the gesture fires once its dominant axis passes 30 px. */
+function onWheelSwipe(el, fx, fy) {
+  let last = 0, ax = 0, ay = 0, fired = false;
+  el.addEventListener("wheel", e => {
+    e.preventDefault();
+    const now = Date.now();
+    if (now - last > 250) { ax = ay = 0; fired = false; }
+    last = now;
+    if (fired) return;
+    const k = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1;   // lines or pages to pixels
+    ax += e.deltaX * k; ay += e.deltaY * k;
+    if (Math.max(Math.abs(ax), Math.abs(ay)) < 30) return;
+    fired = true;
+    if (Math.abs(ax) > Math.abs(ay)) fx(ax > 0 ? 1 : -1); else fy(ay > 0 ? 1 : -1);
+  }, { passive: false });
 }
 onSwipe($("drinks"), d => turnPage(d));
-onSwipe($("ings"), d => { const pages = $("ingPager").children.length || 1, p = ui.ingPage + d;
-  if (p >= 0 && p < pages) turnIngPage(d); else goStep(d); });
+const ingStep = d => { const pages = $("ingPager").children.length || 1, p = ui.ingPage + d;
+  if (p >= 0 && p < pages) turnIngPage(d); else goStep(d); };
+onSwipe($("ings"), ingStep);
+onWheelSwipe($("drinks"), d => turnPage(d), d => turnPage(d));
+onWheelSwipe($("ings"), ingStep, d => turnIngPage(d));
 
 function setCupView(v) {
   ui.cupView = v;
@@ -1948,6 +1992,8 @@ $("kTopics").onclick = e => { const b = e.target.closest("[data-kt]"); if (b) { 
 $("kPager").onclick = e => { const b = e.target.closest("[data-page]"); if (b) { ui.kPage = +b.dataset.page; fitKnow(); } };
 function turnKnow(d) { const p = (ui.kPage || 0) + d; if (p < 0 || p >= ($("kPager").children.length || 1)) return; ui.kPage = p; fitKnow(); }
 function stepKnowTopic(d) { const i = K_TOPICS.indexOf(ui.kTopic) + d; if (i < 0 || i >= K_TOPICS.length) return; ui.kTopic = K_TOPICS[i]; ui.kPage = 0; renderKnow(); }
+onWheelSwipe($("know"), d => stepKnowTopic(d), d => turnKnow(d));
+onSwipe($("know"), d => stepKnowTopic(d), d => turnKnow(d));
 new ResizeObserver(() => { if (ui.phase === "know") fitKnow(); }).observe($("kFacts"));
 new ResizeObserver(() => { if (ui.phase === "know") fitKnow(); }).observe($("kRefs"));
 narrowMQ.addEventListener("change", () => { if (narrowMQ.matches && ui.phase === "know") setPhase("pick"); });   // Knowledge is a wide-screen view
@@ -1985,12 +2031,6 @@ document.addEventListener("keydown", e => {
   else if (ui.phase === "build" && e.key === "ArrowRight") goStep(1);
   else if (ui.phase === "build" && e.key === "ArrowLeft") goStep(-1);
 });
-let wheelLock = 0;
-$("drinks").addEventListener("wheel", e => {
-  e.preventDefault();
-  if (Math.abs(e.deltaY) < 20 || Date.now() < wheelLock) return;
-  wheelLock = Date.now() + 500; turnPage(e.deltaY > 0 ? 1 : -1);
-}, { passive: false });
 new ResizeObserver(() => paginate()).observe($("drinks"));
 new ResizeObserver(() => paginateIngs()).observe($("ings"));   // re-fit whenever the grid changes size (resize, footer load, cup pane growth)
 
@@ -2002,6 +2042,7 @@ new ResizeObserver(() => paginateIngs()).observe($("ings"));   // re-fit wheneve
   b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n)}catch(e){}r.setAttribute("data-theme",n);label()})})();
 
 renderFamilies();
+state.cup = { ...COFFEES[0].recipe };   // open on the first coffee, never an empty cup
 render();
 
 /* PWA: register service worker if hosted */
