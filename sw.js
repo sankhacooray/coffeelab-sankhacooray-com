@@ -1,4 +1,4 @@
-const CACHE = "coffeelab-v17";
+const CACHE = "coffeelab-v18";
 const ASSETS = [
   "./",
   "./index.html",

@@ -7,27 +7,53 @@
 <meta name="theme-color" content="#1a120c" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <script>(function(){try{var t=localStorage.getItem("sc-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
-<title>Coffee Lab — Build your espresso drink</title>
+<title>Coffee Lab: 29 coffee drinks explained, cup by cup</title>
 
-<meta name="description" content="A small visual lab for building coffee drinks. Add a base, milk, sweetener and toppings to a virtual cup and watch which famous coffee you just made.">
+<meta name="description" content="See what is in a flat white, latte, cortado or cappuccino. Pick one of 29 coffee drinks or build your own: layers, ratio, calories, caffeine, taste.">
 <link rel="canonical" href="https://coffeelab.sankhacooray.com/">
 
 <meta property="og:site_name" content="Coffee Lab">
-<meta property="og:title" content="Coffee Lab">
-<meta property="og:description" content="Build a coffee drink ingredient by ingredient and see which famous coffee you just made.">
+<meta property="og:title" content="Coffee Lab: coffee drinks explained, cup by cup">
+<meta property="og:description" content="Pick one of 29 coffee drinks or build your own and see the layers, ratio, calories, caffeine and taste.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://coffeelab.sankhacooray.com/">
 <meta property="og:image" content="https://coffeelab.sankhacooray.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Coffee Lab — a steaming espresso cup beside the headline ‘Build a coffee drink ingredient by ingredient’ and chips for Espresso, Cappuccino, Mocha and Affogato.">
-<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="Coffee Lab: a layered coffee cup beside the names Espresso, Flat White, Cappuccino and Latte, showing what goes into each drink.">
+<meta property="og:locale" content="en_SG">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Coffee Lab">
-<meta name="twitter:description" content="Build a coffee drink ingredient by ingredient and see which famous coffee you just made.">
+<meta name="twitter:title" content="Coffee Lab: coffee drinks explained, cup by cup">
+<meta name="twitter:description" content="Pick one of 29 coffee drinks or build your own and see the layers, ratio, calories, caffeine and taste.">
 <meta name="twitter:image" content="https://coffeelab.sankhacooray.com/og-image.png">
-<meta name="twitter:image:alt" content="Coffee Lab — a steaming espresso cup beside the headline ‘Build a coffee drink ingredient by ingredient’ and chips for Espresso, Cappuccino, Mocha and Affogato.">
+<meta name="twitter:image:alt" content="Coffee Lab: a layered coffee cup beside the names Espresso, Flat White, Cappuccino and Latte, showing what goes into each drink.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Coffee Lab",
+  "alternateName": ["Coffee Lab by Sankha Cooray", "coffeelab.sankhacooray.com"],
+  "url": "https://coffeelab.sankhacooray.com/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Coffee Lab",
+  "url": "https://coffeelab.sankhacooray.com/",
+  "description": "A visual lab for coffee drinks: pick one of 29 or build your own and see the layers, recipe, brew guide, nutrition estimate and taste profile.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "browserRequirements": "Requires JavaScript",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Sankha Cooray", "url": "https://sankhacooray.com/" },
+  "isPartOf": { "@type": "WebSite", "name": "food · Sankha Cooray", "url": "https://food.sankhacooray.com/" }
+}
+</script>
 
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -98,8 +124,8 @@
   /* Full-width app bar: brand, the two phases, theme switch, one CTA */
   .topbar { flex: none; padding-top: env(safe-area-inset-top); }
   .bar-in { display: flex; align-items: center; gap: 14px; height: 60px; padding: 0 18px; }
-  h1 { font-size: 18px; margin: 0; letter-spacing: -.01em; white-space: nowrap; display: flex; align-items: center; }
-  h1 .bean { display: inline-block; width: 10px; height: 14px; background: var(--accent); border-radius: 50%/40%; margin-right: 8px; box-shadow: inset -2px 0 0 rgba(0,0,0,.3); }
+  .brand { font-size: 18px; font-weight: 700; margin: 0; letter-spacing: -.01em; white-space: nowrap; display: flex; align-items: center; }
+  .brand .bean { display: inline-block; width: 10px; height: 14px; background: var(--accent); border-radius: 50%/40%; margin-right: 8px; box-shadow: inset -2px 0 0 rgba(0,0,0,.3); }
   .phases { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--panel-2); }
   .phases button { all: unset; cursor: pointer; padding: 7px 18px; border-radius: 999px; font-size: 14px; color: var(--muted); transition: background-color .15s, color .15s; }
   .phases button:hover { color: var(--text); }
@@ -441,7 +467,7 @@
     .verdict .nm { font-size: 19px; }
   }
   @media (max-width: 520px) {
-    h1 .word { display: none; }
+    .brand .word { display: none; }
     .phases button { padding: 7px 8px; font-size: 13px; }
     .phases { gap: 2px; padding: 3px; }
     .bar-in { gap: 6px; padding: 0 10px; }
@@ -460,7 +486,8 @@
     .phases button { padding: 7px 7px; }
   }
   @media (max-width: 400px) {
-    h1 { display: none; }
+    .brand { display: none; }
+    #aboutBtn { display: none; }          /* no room in the bar: About opens from the settings tabs instead */
   }
   /* ---------- the cup ---------- */
   .scene {
@@ -622,6 +649,47 @@
   .kref i { font-style: italic; }
   @media (max-width: 899px) { .phases [data-phase="know"] { display: none; } }
 
+  /* ---------- About: the plain-words introduction, open from the ⓘ in the app bar ---------- */
+  .about-view { flex: 1; min-height: 0; display: flex; padding: 4px 18px 0; }
+  .about-view[hidden] { display: none; }
+  body.on-about .main, body.on-about .know-view, body.on-about .settings-view { display: none; }
+  #aboutBtn[aria-expanded="true"] { color: var(--text); background: var(--accent-soft); }
+  .set-tabs .about-tab { display: none; cursor: pointer; }
+  @media (max-width: 400px) { .set-tabs .about-tab { display: inline-block; } }   /* the bar has no room for ⓘ on small phones */
+  .about-card { flex: 1; min-height: 0; overflow: hidden; padding: 22px 26px;
+    display: grid; grid-template-columns: minmax(0, 620px) minmax(0, 380px); grid-template-rows: auto auto;
+    gap: 16px 44px; align-content: center; justify-content: center; }
+  .about-head { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 14px; }
+  .about-head h1 { margin: 0; font-size: 26px; line-height: 1.2; letter-spacing: -.01em; }
+  .about-head #aboutClose { margin-left: auto; flex: none; align-self: start; }
+  .about-body { display: flex; flex-direction: column; gap: 10px; }
+  .about-body p { margin: 0; font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .about-body b { color: var(--text); }
+  .about-links { display: flex; flex-direction: column; gap: 8px; align-content: start; }
+  .about-links a { display: grid; gap: 2px; padding: 10px 14px; border-radius: 12px; background: var(--panel-2);
+    color: var(--text); text-decoration: none; transition: background-color .15s; }
+  .about-links a:hover { background: var(--card-hover); }
+  .about-links a:focus-visible { outline: 2px solid var(--accent); }
+  .about-links b { font-size: 14px; color: var(--accent); }
+  .about-links span { font-size: 12.5px; line-height: 1.35; color: var(--muted); }
+  @media (max-width: 899px) {
+    .about-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr);
+      gap: 12px; align-content: start; justify-content: stretch; }
+    .about-head h1 { font-size: 22px; }
+    .about-body p { font-size: 14px; }
+  }
+  @media (max-width: 520px) {
+    .about-view { padding: 0 10px; }
+    .about-card { padding: 14px 16px; gap: 10px; }
+    .about-head h1 { font-size: 19px; }
+    .about-body { gap: 8px; }
+    .about-body p { font-size: 12.5px; line-height: 1.42; }
+    .about-links { gap: 6px; }
+    .about-links a { display: flex; align-items: baseline; gap: 8px; padding: 7px 11px; }
+    .about-links b { font-size: 13px; }
+    .about-links span { font-size: 11.5px; }
+  }
+
   /* mobile-only parts are inert on wide screens */
   .stagebox, .sheet { display: contents; }
   .callouts, .cupchips, .sheet-close { display: none; }
@@ -750,7 +818,7 @@
 <body>
 <header class="topbar">
   <div class="bar-in">
-    <h1><span class="bean"></span><span class="word">Coffee Lab</span></h1>
+    <div class="brand"><span class="bean"></span><span class="word">Coffee Lab</span></div>
     <nav class="phases" role="tablist" aria-label="Mode">
       <button role="tab" data-phase="pick" aria-selected="true">Learn</button>
       <button role="tab" data-phase="build" aria-selected="false">Make</button>
@@ -763,6 +831,7 @@
       <div class="results" id="results" role="listbox" hidden></div>
     </div>
     <button class="iconbtn search-open" id="searchOpen" type="button" aria-label="Search" title="Search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <button class="iconbtn" id="aboutBtn" type="button" aria-label="About Coffee Lab" title="About Coffee Lab" aria-expanded="false" aria-controls="about"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.8"/></svg></button>
     <button class="iconbtn" id="settingsBtn" type="button" aria-label="Settings" title="Settings" aria-expanded="false" aria-controls="settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     <button class="iconbtn" id="theme-toggle" type="button" aria-label="Switch theme" title="Switch theme"><svg class="ico-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><svg class="ico-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
     <button class="cta" id="randomBtn" type="button"><span class="long">Pour a random coffee</span><span class="short">Random</span></button>
@@ -858,11 +927,38 @@
   </div>
 </section>
 
+<!-- About: what the app is, in plain words, for readers and for crawlers (the ⓘ in the app bar opens it) -->
+<section class="about-view" id="about" aria-label="About Coffee Lab" hidden>
+  <div class="card about-card">
+    <div class="about-head">
+      <h1>Coffee Lab: coffee drinks explained, cup by cup</h1>
+      <button class="iconbtn" id="aboutClose" type="button" aria-label="Close About" title="Close About"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="about-body">
+      <p>Coffee Lab draws espresso drinks as the layers they are made of, so you can see what is in a
+        flat white, a latte, a cortado or a cappuccino, and how one differs from the next.</p>
+      <p><b>Learn</b> lists 29 drinks by family. <b>Make</b> stacks 22 ingredients, from shots and water to
+        milks, syrups and toppings, and names the cup you built. Every cup carries its recipe in parts
+        (one part is about 30 ml), a brew guide with temperatures, an estimate of calories, sugar and
+        caffeine, and a six-axis taste profile. <b>Knowledge</b> holds the facts behind those numbers with
+        numbered references to published sources, and says when a figure is an estimate.</p>
+      <p>It is free, needs no sign-up and works offline once installed. Cafe espresso drinks only: no
+        filter, pour-over or Singapore kopi, and the nutrition figures are generic recipe estimates
+        rather than any chain's menu values.</p>
+    </div>
+    <nav class="about-links" aria-label="Related sites">
+      <a href="https://food.sankhacooray.com/"><b>food</b><span>the food and drink hub</span></a>
+      <a href="https://mixlab.sankhacooray.com/"><b>MixLab</b><span>drinks, nutrition, safety flags</span></a>
+      <a href="https://rasa.sankhacooray.com/"><b>Rasa</b><span>Asian dishes, and where to eat them</span></a>
+    </nav>
+  </div>
+</section>
+
 <section class="settings-view" id="settings" aria-label="Settings" hidden>
   <div class="card set-card">
     <div class="set-head">
       <h2>Settings</h2>
-      <div class="seg set-tabs" role="tablist"><button role="tab" data-st="units" aria-pressed="true">Units</button><button role="tab" data-st="names" aria-pressed="false">Blend names</button></div>
+      <div class="seg set-tabs" role="tablist"><button role="tab" data-st="units" aria-pressed="true">Units</button><button role="tab" data-st="names" aria-pressed="false">Blend names</button><button class="about-tab" type="button" id="setAbout">About</button></div>
       <button class="iconbtn" id="setClose" type="button" aria-label="Close settings" title="Close settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
     <div class="st-pane set-units" data-st="units">
@@ -1931,12 +2027,23 @@ $("settings").addEventListener("click", e => {
 });
 $("setReset").onclick = () => { Object.assign(prefs, PREF_DEF); delete prefs.target; ui.targetTouched = false; try { localStorage.removeItem(PREF_KEY); } catch (e) {} syncSettings(); render(); };
 function toggleSettings(open) {
+  if (open) toggleAbout(false);
   $("settings").hidden = !open; document.body.classList.toggle("on-settings", open);
   $("settingsBtn").setAttribute("aria-expanded", String(open));
   if (!open) { paginate(); fitCupView(); }
 }
 $("settingsBtn").onclick = () => toggleSettings($("settings").hidden);
 $("setClose").onclick = () => toggleSettings(false);
+
+/* About: the static introduction, a full view like Knowledge */
+function toggleAbout(open) {
+  $("about").hidden = !open; document.body.classList.toggle("on-about", open);
+  $("aboutBtn").setAttribute("aria-expanded", String(open));
+  if (!open) { paginate(); fitCupView(); }
+}
+$("aboutBtn").onclick = () => { if ($("about").hidden) toggleSettings(false); toggleAbout($("about").hidden); };
+$("aboutClose").onclick = () => toggleAbout(false);
+$("setAbout").onclick = () => { toggleSettings(false); toggleAbout(true); };   /* the control on phones, where the bar has no room */
 syncSettings();
 function setSettingsTab(st) {
   document.querySelectorAll(".set-tabs [data-st]").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.st === st)));
@@ -1948,6 +2055,7 @@ $("setNames").innerHTML = `<b>How custom blends are named</b><code>[Iced] [Spike
 
 function setPhase(p) {
   ui.phase = p;
+  if (!$("about").hidden) toggleAbout(false);
   document.querySelectorAll(".phases [data-phase]").forEach(b => b.setAttribute("aria-selected", String(b.dataset.phase === p)));
   document.querySelectorAll(".phase").forEach(el => el.classList.toggle("on", el.dataset.phase === p));
   document.body.classList.toggle("on-taste", p === "taste");
@@ -1967,6 +2075,18 @@ function render() {
   if (ui.phase === "taste") renderTaste();
   ui.lp_ings = ui.lp_brew = 0; fitCupView();
   paginate();          // the cup pane may have grown: re-fit the tiles beside or below it
+  syncUrl();
+}
+
+/* A famous cup is shareable: /?drink=flat-white opens the app on it, and the URL follows the cup */
+const drinkSlug = id => id.replace(/_/g, "-");
+const coffeeBySlug = s => COFFEES.find(c => drinkSlug(c.id) === String(s).toLowerCase().replace(/_/g, "-"));
+let booting = true;                      // leave the address the visitor arrived on alone until they pick something
+function syncUrl() {
+  if (booting || !/^https?:$/.test(location.protocol)) return;
+  const m = findMatch(), url = new URL(location.href);
+  if (m) url.searchParams.set("drink", drinkSlug(m.id)); else url.searchParams.delete("drink");
+  if (url.href !== location.href) { try { history.replaceState(null, "", url); } catch (e) {} }
 }
 
 $("clearBtn").onclick = () => { state.cup = {}; ui.noteOpen = false; render(); };
@@ -2020,6 +2140,7 @@ document.addEventListener("keydown", e => {
   if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); openSearch(); return; }
   if (/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
   if (e.key === "Escape" && !$("settings").hidden) { toggleSettings(false); return; }
+  if (e.key === "Escape" && !$("about").hidden) { toggleAbout(false); return; }
   if (e.key === "Escape" && ui.sheet) { setSheet(false); return; }
   if (e.key === "Escape" && ui.noteOpen) { ui.noteOpen = false; renderCupInfo(); return; }
   if (ui.phase === "know") { const k = { ArrowDown: () => turnKnow(1), PageDown: () => turnKnow(1), ArrowUp: () => turnKnow(-1), PageUp: () => turnKnow(-1), ArrowRight: () => stepKnowTopic(1), ArrowLeft: () => stepKnowTopic(-1) }[e.key];
@@ -2042,8 +2163,11 @@ new ResizeObserver(() => paginateIngs()).observe($("ings"));   // re-fit wheneve
   b.addEventListener("click",function(){var n=eff()==="dark"?"light":"dark";try{localStorage.setItem(K,n)}catch(e){}r.setAttribute("data-theme",n);label()})})();
 
 renderFamilies();
-state.cup = { ...COFFEES[0].recipe };   // open on the first coffee, never an empty cup
+const wanted = new URLSearchParams(location.search).get("drink");
+const opening = (wanted && coffeeBySlug(wanted)) || COFFEES[0];   // a linked drink, else the first coffee — never an empty cup
+state.cup = { ...opening.recipe };
 render();
+booting = false;
 
 /* PWA: register service worker if hosted */
 if ("serviceWorker" in navigator && location.protocol === "https:") {
