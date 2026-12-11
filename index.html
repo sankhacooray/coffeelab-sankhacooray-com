@@ -976,6 +976,10 @@
 <script async src="https://cdn.sankhacooray.com/js/sankha-footer.js" data-site="coffeelab.sankhacooray.com" data-tagline="a small visual coffee lab"></script>
 
 <script>
+// Analytics: custom events (plan in the SEO Studio Analytics tab). No-op unless the shared tag set up gtag.
+function scTrack(name, params) { try { if (typeof window.gtag === "function") window.gtag("event", name, params || {}); } catch (e) {} }
+const slugOf = s => String(s).toLowerCase().replace(/_/g, "-").replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "");
+
 /* ============================================================
    INGREDIENTS — color, density (lower = sinks), stage, optional texture klass
    ============================================================ */
@@ -1539,6 +1543,7 @@ function renderDrinks() {
     `<button class="tile${match && match.id === c.id ? " on" : ""}" data-id="${c.id}" title="${c.name}">${glass(c.recipe)}<span class="nm">${c.name}</span></button>`).join("");
   root.onclick = e => {
     const t = e.target.closest("[data-id]"); if (!t) return;
+    scTrack("select_content", { content_type: "drink", content_id: slugOf(t.dataset.id), method: "tile" });
     state.cup = { ...COFFEES.find(c => c.id === t.dataset.id).recipe }; ui.noteOpen = false; render();
   };
   paginate();
@@ -1607,6 +1612,7 @@ function goStep(d) { const s = ui.step + d; if (s < 0 || s >= stagesInUse.length
 $("ings").onclick = e => {
   const btn = e.target.closest("button[data-id]"); if (!btn) return;
   const id = btn.dataset.id, next = (state.cup[id] || 0) + parseInt(btn.dataset.delta, 10);
+  if (!state.cup[id] && next > 0) scTrack("select_content", { content_type: "ingredient", content_id: slugOf(id), method: "button" });   // first part only, not every +
   if (next <= 0) delete state.cup[id]; else state.cup[id] = Math.min(next, 9);
   ui.noteOpen = false; render();
 };
@@ -1787,6 +1793,7 @@ function setSheet(open, v) {
   syncChips();
 }
 $("cupchips").onclick = e => { const b = e.target.closest("[data-cv]"); if (!b) return;
+  if (!(ui.sheet && ui.cupView === b.dataset.cv)) scTrack("select_content", { content_type: "panel", content_id: b.dataset.cv, method: "chip" });
   if (ui.sheet && ui.cupView === b.dataset.cv) setSheet(false); else setSheet(true, b.dataset.cv); };
 $("sheetClose").onclick = () => setSheet(false);
 new ResizeObserver(sizeCupColumn).observe($("stagebox"));
@@ -1833,9 +1840,12 @@ function setCupView(v) {
   syncChips();
   fitCupView();
 }
-document.querySelector(".cup-tabs").onclick = e => { const b = e.target.closest("[data-cv]"); if (b) setCupView(b.dataset.cv); };
+document.querySelector(".cup-tabs").onclick = e => { const b = e.target.closest("[data-cv]"); if (!b) return;
+  if (b.dataset.cv !== (ui.cupView || "ings")) scTrack("select_content", { content_type: "panel", content_id: b.dataset.cv, method: "tab" });
+  setCupView(b.dataset.cv); };
 $("near").onclick = e => {
   const b = e.target.closest("[data-id]"); if (!b) return;
+  scTrack("select_content", { content_type: "drink", content_id: slugOf(b.dataset.id), method: "near" });
   state.cup = { ...COFFEES.find(c => c.id === b.dataset.id).recipe }; render();
 };
 
@@ -1878,7 +1888,10 @@ function renderResults() {
   box.hidden = false;
 }
 function choose(h) {
-  if (!h) return;
+  const term = $("q").value.trim().slice(0, 100);
+  if (!h) { if (term) scTrack("search", { search_term: term, result: "empty" }); return; }
+  scTrack("search", { search_term: term, result: "ok" });
+  scTrack("select_content", { content_type: h.kind === "drink" ? "drink" : "ingredient", content_id: slugOf(h.kind === "drink" ? h.item.id : h.id), method: "search" });
   toggleSettings(false);
   if (h.kind === "drink") {
     state.cup = { ...h.item.recipe }; ui.noteOpen = false;
@@ -1974,6 +1987,7 @@ function renderMatches() {
   fitPages($("matches"), $("mPager"), "mPage");
 }
 $("matches").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return;
+  scTrack("select_content", { content_type: "drink", content_id: slugOf(b.dataset.id), method: "taste-match" });
   state.cup = { ...COFFEES.find(c => c.id === b.dataset.id).recipe }; ui.noteOpen = false; render(); };
 $("mPager").onclick = e => { const b = e.target.closest("[data-page]"); if (b) { ui.mPage = +b.dataset.page; fitPages($("matches"), $("mPager"), "mPage"); } };
 $("tReset").onclick = () => { ui.targetTouched = false; ui.mPage = 0; delete prefs.target; savePrefs(); renderTaste(); };
@@ -1989,7 +2003,7 @@ function setTarget(i, val) {
 function svgPoint(e) { const svg = $("radar"), p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
 $("radar").addEventListener("pointerdown", e => {
   const h = e.target.closest("[data-h]"); if (!h) return;
-  ui.drag = +h.dataset.h; ui.focusH = null; $("radar").setPointerCapture(e.pointerId); $("radar").classList.add("dragging"); e.preventDefault();
+  ui.drag = +h.dataset.h; ui.dragFrom = ui.target ? ui.target[ui.drag] : null; ui.focusH = null; $("radar").setPointerCapture(e.pointerId); $("radar").classList.add("dragging"); e.preventDefault();
 });
 $("radar").addEventListener("pointermove", e => {
   const tip = $("rtip"), wrap = $("radar").parentNode.getBoundingClientRect();
@@ -2004,7 +2018,9 @@ $("radar").addEventListener("pointermove", e => {
   if (c) return showTip(`Your cup · ${AXES[+c.dataset.a].name} ${profile(state.cup)[+c.dataset.a].toFixed(1)}`);
   tip.hidden = true;
 });
-const endDrag = () => { ui.drag = null; $("radar").classList.remove("dragging"); $("rtip").hidden = true; };
+const endDrag = () => {
+  if (ui.drag != null && ui.target && ui.target[ui.drag] !== ui.dragFrom) scTrack("taste_target_set", { content_type: "axis", content_id: AXES[ui.drag].id, method: "drag" });   // once per drag, not per move
+  ui.drag = null; $("radar").classList.remove("dragging"); $("rtip").hidden = true; };
 $("radar").addEventListener("pointerup", endDrag);
 $("radar").addEventListener("pointercancel", endDrag);
 $("radar").addEventListener("mouseleave", () => { if (ui.drag == null) $("rtip").hidden = true; });
@@ -2012,7 +2028,9 @@ $("radar").addEventListener("mouseleave", () => { if (ui.drag == null) $("rtip")
 $("radar").addEventListener("keydown", e => {
   const h = e.target.closest(".handle"); if (!h) return;
   const d = { ArrowUp: .5, ArrowRight: .5, ArrowDown: -.5, ArrowLeft: -.5 }[e.key]; if (!d) return;
-  e.preventDefault(); e.stopPropagation(); ui.focusH = +h.dataset.h; setTarget(ui.focusH, target()[ui.focusH] + d);
+  e.preventDefault(); e.stopPropagation(); ui.focusH = +h.dataset.h;
+  if (e.repeat) { setTarget(ui.focusH, target()[ui.focusH] + d); return; }   // held key: count the press once
+  scTrack("taste_target_set", { content_type: "axis", content_id: AXES[ui.focusH].id, method: "key" }); setTarget(ui.focusH, target()[ui.focusH] + d);
 });
 $("radar").addEventListener("focusout", e => { if (!e.relatedTarget || !e.relatedTarget.closest?.(".handle")) ui.focusH = null; });
 $("tasteInfo").onclick = () => { const s = $("tasteSrc"); s.hidden = !s.hidden; $("tasteInfo").setAttribute("aria-expanded", String(!s.hidden)); };
@@ -2023,6 +2041,7 @@ function syncSettings() {
 }
 $("settings").addEventListener("click", e => {
   const b = e.target.closest(".seg button"); if (!b) return;
+  if (prefs[b.closest(".seg").dataset.key] !== b.dataset.v) scTrack("select_content", { content_type: "setting", content_id: b.closest(".seg").dataset.key + "-" + b.dataset.v, method: "button" });
   prefs[b.closest(".seg").dataset.key] = b.dataset.v; savePrefs(); syncSettings(); render();
 });
 $("setReset").onclick = () => { Object.assign(prefs, PREF_DEF); delete prefs.target; ui.targetTouched = false; try { localStorage.removeItem(PREF_KEY); } catch (e) {} syncSettings(); render(); };
@@ -2065,7 +2084,9 @@ function setPhase(p) {
   sizeCupColumn();
   if (p === "pick") paginate(); else if (p === "build") renderBuild(); else renderTaste();
 }
-document.querySelector(".phases").onclick = e => { const b = e.target.closest("[data-phase]"); if (b) { toggleSettings(false); setPhase(b.dataset.phase); } };
+document.querySelector(".phases").onclick = e => { const b = e.target.closest("[data-phase]"); if (!b) return;
+  if (b.dataset.phase !== ui.phase) scTrack("select_content", { content_type: "tab", content_id: b.dataset.phase, method: "tab" });
+  toggleSettings(false); setPhase(b.dataset.phase); };
 
 function render() {
   renderDrinks();
@@ -2108,7 +2129,7 @@ function renderKnow() {
   fitKnow();
 }
 const fitKnow = () => fitPages(ui.kTopic === "References" ? $("kRefs") : $("kFacts"), $("kPager"), "kPage");
-$("kTopics").onclick = e => { const b = e.target.closest("[data-kt]"); if (b) { ui.kTopic = b.dataset.kt; ui.kPage = 0; renderKnow(); } };
+$("kTopics").onclick = e => { const b = e.target.closest("[data-kt]"); if (b) { if (b.dataset.kt !== ui.kTopic) scTrack("select_content", { content_type: "topic", content_id: slugOf(b.dataset.kt), method: "pill" }); ui.kTopic = b.dataset.kt; ui.kPage = 0; renderKnow(); } };
 $("kPager").onclick = e => { const b = e.target.closest("[data-page]"); if (b) { ui.kPage = +b.dataset.page; fitKnow(); } };
 function turnKnow(d) { const p = (ui.kPage || 0) + d; if (p < 0 || p >= ($("kPager").children.length || 1)) return; ui.kPage = p; fitKnow(); }
 function stepKnowTopic(d) { const i = K_TOPICS.indexOf(ui.kTopic) + d; if (i < 0 || i >= K_TOPICS.length) return; ui.kTopic = K_TOPICS[i]; ui.kPage = 0; renderKnow(); }
@@ -2124,6 +2145,7 @@ $("randomBtn").onclick = () => {
   const current = findMatch();
   const pool = COFFEES.filter(c => !current || c.id !== current.id);
   const pick = pool[Math.floor(Math.random() * pool.length)];
+  scTrack("select_content", { content_type: "drink", content_id: slugOf(pick.id), method: "random" });
   state.cup = { ...pick.recipe }; ui.noteOpen = false;
   if (state.activeFamily !== "All" && state.activeFamily !== pick.family) { state.activeFamily = pick.family; ui.page = 0; renderFamilies(); }
   render();
