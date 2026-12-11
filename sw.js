@@ -1,4 +1,4 @@
-const CACHE = "coffeelab-v19";
+const CACHE = "coffeelab-v20";
 const ASSETS = [
   "./",
   "./index.html",
@@ -26,6 +26,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+  // Video is streamed with range requests (206), which the cache cannot store: always from the network.
+  if (req.headers.has("range") || /\.mp4$/.test(new URL(req.url).pathname)) return;
   // Network-first for navigations so deploys are picked up promptly
   if (req.mode === "navigate") {
     e.respondWith(
